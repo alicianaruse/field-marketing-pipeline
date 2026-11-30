@@ -1,0 +1,110 @@
+[
+  {
+    "event_id": "evt_redcedar_campus",
+    "name": "Redcedar College quad activation",
+    "event_type": "campus",
+    "region": "redcedar",
+    "start_date": "2026-03-04",
+    "end_date": "2026-03-05",
+    "costs": {
+      "booth_fee_usd": 0,
+      "staffing_usd": 1800,
+      "travel_usd": 600,
+      "swag_usd": 900,
+      "sponsorship_usd": 0,
+      "production_usd": 400,
+      "other_usd": 0
+    },
+    "notes": "Fictional campus activation."
+  },
+  {
+    "event_id": "evt_harborlight_meetup",
+    "name": "Harborlight Hall meetup",
+    "event_type": "meetup",
+    "region": "harborlight",
+    "start_date": "2026-03-12",
+    "end_date": "2026-03-12",
+    "costs": {
+      "booth_fee_usd": 500,
+      "staffing_usd": 800,
+      "travel_usd": 0,
+      "swag_usd": 350,
+      "sponsorship_usd": 0,
+      "production_usd": 150,
+      "other_usd": 0
+    },
+    "notes": "Fictional evening meetup."
+  },
+  {
+    "event_id": "evt_harborlight_street",
+    "name": "Harborlight waterfront street team",
+    "event_type": "street_team",
+    "region": "harborlight",
+    "start_date": "2026-03-21",
+    "end_date": "2026-03-22",
+    "costs": {
+      "booth_fee_usd": 0,
+      "staffing_usd": 2200,
+      "travel_usd": 300,
+      "swag_usd": 1100,
+      "sponsorship_usd": 0,
+      "production_usd": 200,
+      "other_usd": 0
+    },
+    "notes": "Fictional walk-up street team. No pre-registration."
+  },
+  {
+    "event_id": "evt_northline_booth",
+    "name": "Northline Expo booth",
+    "event_type": "booth",
+    "region": "northline",
+    "start_date": "2026-04-08",
+    "end_date": "2026-04-10",
+    "costs": {
+      "booth_fee_usd": 8000,
+      "staffing_usd": 4500,
+      "travel_usd": 2200,
+      "swag_usd": 1800,
+      "sponsorship_usd": 0,
+      "production_usd": 1500,
+      "other_usd": 0
+    },
+    "notes": "Fictional expo booth."
+  },
+  {
+    "event_id": "evt_lakeshore_ambassadors",
+    "name": "Lakeshore ambassador weekend",
+    "event_type": "ambassador",
+    "region": "lakeshore",
+    "start_date": "2026-04-18",
+    "end_date": "2026-04-19",
+    "costs": {
+      "booth_fee_usd": 0,
+      "staffing_usd": 600,
+      "travel_usd": 200,
+      "swag_usd": 700,
+      "sponsorship_usd": 0,
+      "production_usd": 0,
+      "other_usd": 100
+    },
+    "notes": "Fictional ambassador activation."
+  },
+  {
+    "event_id": "evt_milltown_festival",
+    "name": "Milltown community festival sponsorship",
+    "event_type": "sponsorship",
+    "region": "milltown",
+    "start_date": "2026-05-02",
+    "end_date": "2026-05-03",
+    "costs": {
+      "booth_fee_usd": 0,
+      "staffing_usd": 2000,
+      "travel_usd": 700,
+      "swag_usd": 1500,
+      "sponsorship_usd": 12000,
+      "production_usd": 800,
+      "other_usd": 0
+    },
+    "notes": "Fictional festival sponsorship. Organic baseline is a pre-period, not a control region."
+  }
+]

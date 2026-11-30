@@ -1,0 +1,6 @@
+mention_id,event_id,source_type,impressions,mention_count,outlet
+med_redcedar_social,evt_redcedar_campus,social,250000,40,Redcedar Campus Wire
+med_harborlight_social,evt_harborlight_street,social,180000,25,Harborlight Photo Desk
+med_northline_press,evt_northline_booth,press,1200000,3,Northline Gazette
+med_lakeshore_influencer,evt_lakeshore_ambassadors,influencer,90000,2,Lakeshore Local Guide
+med_milltown_earned,evt_milltown_festival,earned_media,,4,Milltown Calendar Roundup
