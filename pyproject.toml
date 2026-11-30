@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "field-marketing-pipeline"
+version = "0.1.0"
+description = "Agent-ready field marketing metrics: organic and paid CPI, cost per first purchase, retention lift, advertising value, and channel ROI in USD."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Alicia Peas / Alicia Naruse" }]
+keywords = [
+    "field-marketing",
+    "attribution",
+    "mcp",
+    "agents",
+    "roi",
+    "retention",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.6,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/alicianaruse/field-marketing-pipeline"
+Repository = "https://github.com/alicianaruse/field-marketing-pipeline"
+
+[project.scripts]
+field-marketing = "field_marketing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+field_marketing = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["field_marketing"]
+
+[tool.ruff.format]
+quote-style = "double"

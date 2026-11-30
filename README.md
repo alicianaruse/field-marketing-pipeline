@@ -1,2 +1,333 @@
 # field-marketing-pipeline
-Agent-ready field marketing data pipeline: organic vs paid CPI, cost per first purchase, retention lift, advertising value and channel ROI (USD).
+
+An agent-ready pipeline that measures **field marketing** as a channel: IRL events, booths, meetups, street teams, sponsorships, campus activations, and ambassador programs. It reports cost per install, cost per first purchase, the split between tracked and organic outcomes, retention versus a baseline, estimated advertising value, and the return on the channel's own cost.
+
+Every figure is in **USD**. Organic outcomes and advertising value are estimates. The report repeats the assumptions that produced them.
+
+The package is built by Alicia Peas / Alicia Naruse, who works in community and events and is building an AI portfolio. The numbers shipped in this repository are a fictional series, created so the math can be inspected. They are not a real program's results.
+
+## What an agent gets back
+
+Each metric has an organic reading and an inorganic (paid / tracked) reading.
+
+| Question | Where it lands |
+| --- | --- |
+| What did a tracked install cost, and what did an estimated organic install cost? | `cpi.inorganic`, `cpi.organic`, and `cpi.blended` |
+| What did a first purchase cost, on those same three readings? | `cpftp` |
+| How many outcomes came from QR codes, promo codes, and tracked links, and how many are estimated lift? | `organic_split`, with an interval and a confidence label |
+| Do field-acquired users stay longer than a baseline, and what LTV does that gap imply? | `retention` |
+| What is the earned media worth at a CPM benchmark? | `advertising_value` — an estimate, not cash |
+| What is the ROI, ROAS, and payback of the channel? | `roi.paid_only`, `roi.blended`, and `roi.organic_inclusive` |
+
+Inorganic outcomes are observed. They are the installs and first purchases tied to a QR code, a promo code, or a tracked link. Organic outcomes are what is left of a baseline comparison after those tracked outcomes are removed.
+
+## Quickstart
+
+Requires Python 3.11+.
+
+```bash
+pip install -e ".[dev]"
+field-marketing run --input examples/sample_series --format markdown
+```
+
+JSON is the default and is what an agent should parse:
+
+```bash
+field-marketing run --input examples/sample_series --format json
+field-marketing run --input examples/sample_series --format both --out /tmp/field-report
+```
+
+The same run from Python:
+
+```python
+from field_marketing import load_bundle, run_pipeline
+
+report = run_pipeline(load_bundle("examples/sample_series"))
+print(report.cpi.blended.unit_cost_usd)  # 25.64
+print(report.roi.organic_inclusive.roas)  # 1.754902
+print(report.advertising_value.total_value_usd)  # 31905.0
+print(report.assumptions.halo_multiplier)  # 1.0
+```
+
+Overrides apply for one run and are echoed back on the report:
+
+```bash
+field-marketing run --input examples/sample_series --halo 1.1 --format json
+```
+
+On the sample series, halo 1.0 produces 665 estimated organic installs. Halo 1.1 produces 844, because the multiplier scales gross incremental lift before tracked installs are subtracted.
+
+## Pipeline
+
+```mermaid
+flowchart LR
+  files["CSV or JSON bundle"] --> ingest["Ingest"]
+  ingest --> validate["Pydantic validation"]
+  validate --> compute["CPI, organic lift, retention, advertising value, ROI"]
+  compute --> report["JSON and Markdown"]
+  compute --> tools["OpenAI tool specs and MCP"]
+```
+
+Validation failures exit `2` and write a JSON error to stderr. The same inputs always produce the same report, including `input_fingerprint`.
+
+## Sample series
+
+`examples/sample_series` is a fictional spring program. Six activations, all synthetic:
+
+| Event | Type | Cost |
+| --- | --- | ---: |
+| Redcedar College quad activation | campus | $3,700 |
+| Harborlight Hall meetup | meetup | $1,800 |
+| Harborlight waterfront street team | street team | $3,800 |
+| Northline Expo booth | booth | $18,000 |
+| Lakeshore ambassador weekend | ambassador | $1,600 |
+| Milltown community festival sponsorship | sponsorship | $17,000 |
+
+Total cost is **$45,900.00**. Regions, outlets, and colleges in the files are made up. `config.json` sets `"synthetic": true`.
+
+Five events are compared with a control region over the same window. Milltown has no control region, so its organic estimate uses the pre-period in Milltown. That is why the rolled-up method is `mixed`.
+
+## Formulas
+
+Let \(C\) be total channel cost. Let \(I\) be installs and \(F\) be first purchases. The tracked subscript is observed. The organic subscript is the estimate below.
+
+Fully loaded unit costs assign all of \(C\) to one bucket. They answer "what if we only credited this bucket?" They are not two bills you can add.
+
+$$
+\mathrm{CPI}_{\text{inorganic}} = \frac{C}{I_{\text{tracked}}}
+\qquad
+\mathrm{CPI}_{\text{organic}} = \frac{C}{I_{\text{organic}}}
+\qquad
+\mathrm{CPI}_{\text{blended}} = \frac{C}{I_{\text{tracked}} + I_{\text{organic}}}
+$$
+
+CPFTP uses \(F\) in place of \(I\). On the sample:
+
+| | Organic, fully loaded | Inorganic, fully loaded | Blended |
+| --- | ---: | ---: | ---: |
+| CPI | $69.02 | $40.80 | $25.64 |
+| CPFTP | $353.08 | $228.36 | $138.67 |
+
+Use the blended column when you compare field marketing with another channel's blended cost. Use the inorganic column when the other channel only counts tracked conversions.
+
+### Organic lift
+
+For each event and each outcome (installs, then first purchases):
+
+$$
+r = \frac{\text{count}}{\text{exposure}}
+$$
+
+$$
+\Delta = (r_{\text{event}} - r_{\text{baseline}}) \times E_{\text{event}} \times h
+$$
+
+$$
+\text{Organic} = \max(0,\ \Delta - \text{Tracked})
+$$
+
+\(h\) is `halo_multiplier`. Exposure is an analyst-supplied denominator, such as thousand person-days. It is not inferred from the dates. When the event and the baseline use the same exposure, \(\Delta / h\) is just the difference in counts. That is why several sample rows can be checked by hand: Redcedar installs are \(260 - 100 - 95 = 65\) organic.
+
+The baseline is chosen like this:
+
+1. `auto` uses a control-region row in the same window when one exists.
+2. Otherwise `auto` uses the pre-period row for that event.
+3. `event_vs_control` and `pre_post` force one of those and leave the row unknown if it is missing.
+
+Unknown is not zero. A missing baseline does not become a zero in the organic total, and its tracked outcomes are not subtracted from other events.
+
+Counts are treated as independent Poisson draws. Exposure is treated as known. The standard error of gross incremental lift is
+
+$$
+\mathrm{SE}(\Delta) = E_{\text{event}} \cdot h \cdot \sqrt{\frac{c_{\text{event}}}{E_{\text{event}}^{2}} + \frac{c_{\text{baseline}}}{E_{\text{baseline}}^{2}}}
+$$
+
+The reported interval is the unfloored estimate \(\pm z \cdot \mathrm{SE}\), with \(z = 1.96\) unless you change it. Subtracting tracked outcomes shifts the interval and does not change the standard error, because tracking is treated as a census. The point estimate of organic is floored at zero. The interval is not, so it can sit below zero when the data is compatible with no organic lift.
+
+Rolled-up standard errors add in quadrature. That assumes independence. Two events in one region violate it. The sample warns about Harborlight for that reason, and the combined interval is then too narrow.
+
+Confidence uses the unfloored interval:
+
+- **high** — the interval excludes zero, and its width is at most half the absolute unfloored point
+- **medium** — the interval excludes zero, and it is wider than that
+- **low** — the interval includes zero
+
+`direction` is `positive`, `negative`, `indeterminate`, or `flat`. A medium negative result is a confident shortfall, not a weak win.
+
+On the sample, organic installs are **665**, interval **543.39 to 786.61**, confidence **high**. Organic first purchases are **130**, interval **80.38 to 179.62**, confidence **medium**.
+
+### Where this estimate breaks
+
+- It is a baseline comparison, not a randomized experiment. Another campaign, a holiday, or bad weather in either region is mixed into \(\Delta\).
+- The halo multiplier is a judgment. \(h > 1\) means you believe the measured window missed spillover. It scales gross lift before tracking is removed, so it can create organic that tracking did not see.
+- If tracking is incomplete, missed tracked outcomes are called organic.
+- If tracking captures people who would have converted anyway, tracked counts can exceed \(\Delta\). Organic is then floored at zero and the report warns `tracked_exceeds_incremental`.
+- The Poisson interval ignores uncertainty in the exposure denominator.
+
+### Retention and the LTV it implies
+
+Cohorts are pooled within `field`, `baseline`, and `other_channel` by summing users and retained users. At horizon \(d\),
+
+$$
+p = \frac{\text{retained}}{n}
+\qquad
+\mathrm{SE}(p_f - p_b) = \sqrt{\frac{p_f(1-p_f)}{n_f} + \frac{p_b(1-p_b)}{n_b}}
+$$
+
+Expected active days are a step function. Days after the previous horizon through the current horizon are valued at the rate measured at the current horizon. For 1, 7, and 30 that is 1 day at D1, 6 days at D7, and 23 days at D30:
+
+$$
+\text{Active days} = \sum_i (h_i - h_{i-1})\, p_{h_i}
+$$
+
+$$
+\text{Incremental LTV} = (\text{Active days}_f - \text{Active days}_b) \times \text{ARPU}
+$$
+
+That incremental LTV is what the retention gap implies. It is not a fitted survival curve. On the sample, with ARPU **$1.50** per active day, field users have 7.5 expected active days and the baseline has 4.66, so the gap is **$4.26 per field user** ($7,625.40 on the 1,790-person field cohort).
+
+| Horizon | Field | Baseline | Other channel (paid social) | Difference | Confidence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| D1 | 50% | 40% | 45% | +10 pp | medium |
+| D7 | 40% | 25% | 30% | +15 pp | high |
+| D30 | 20% | 12% | 15% | +8 pp | medium |
+
+If the cohort file includes `cumulative_revenue_usd`, the report also shows observed LTV per user. On the sample that is **$45** for field users and **$30** for the baseline, a **$15** observed gap. The observed gap includes spend the retention curve does not explain. It is not added on top of the $4.26 model.
+
+### Advertising value
+
+$$
+\mathrm{AVE} = \sum \frac{\text{impressions}}{1000} \times \mathrm{CPM}_{\text{type}}
+$$
+
+This is an **estimate** of what the impressions would have cost to buy. It is not cash received, not incremental profit, and not a substitute for customer revenue. Rows that omit impressions use `impressions_per_mention × mention_count` and are flagged. The sample CPMs (social $7.50, press $22, earned media $15, influencer $12) are placeholders in the config, not a measured rate card. Partial CPM maps inherit the defaults for the types you leave out.
+
+The sample's estimated advertising value is **$31,905.00**. One Milltown row had no impressions and was filled in. That estimate is excluded from ROI unless `include_ave_in_roi` is true. Payback never uses it.
+
+### Return on the channel
+
+Let \(m\) be `contribution_margin` (1.0 uses gross revenue). Contribution is revenue times \(m\).
+
+$$
+\mathrm{ROAS} = \frac{\text{Revenue}}{C}
+\qquad
+\mathrm{ROI} = \frac{\text{Contribution} - C}{C}
+$$
+
+Average order value is tracked first-purchase revenue divided by tracked first purchases. The sample AOV is **$56.1940**. Organic first purchases are valued at that AOV. If there are no tracked purchases, `default_aov_usd` is used instead and the report says so.
+
+| View | Revenue | What it counts | Sample ROAS | Sample payback |
+| --- | ---: | --- | ---: | --- |
+| `paid_only` | $11,295.00 | Tracked first purchases only | 0.246078 | does not pay back |
+| `blended` | $18,600.22 | Tracked first purchases plus organic first purchases × AOV | 0.405234 | does not pay back |
+| `organic_inclusive` | $80,550.00 | (tracked + organic installs) × observed field LTV of $45 | 1.754902 | 13.22 days |
+
+`paid_only` is the comparison for a channel that only counts tracked conversions. `organic_inclusive` is the comparison for a channel that claims the full value of the users it acquired. When observed cohort revenue is missing, the inclusive view falls back to blended first-purchase revenue plus the modeled retention premium, and `ltv_source` says `first_order_plus_modeled_retention_premium`.
+
+Payback uses customer contribution only. Day 0 is first-purchase revenue. In the inclusive view, the rest of LTV is spread evenly across `ltv_horizon_days` (30 by default):
+
+$$
+\text{Payback days} = H \times \frac{C - D_0}{V - D_0}
+$$
+
+when day-0 contribution is below cost and total contribution covers cost by the horizon. Otherwise payback is 0 (already covered on day 0) or null (it does not pay back inside the horizon).
+
+ROAS bands rerun each view at the low and high ends of the organic interval, clamping negative counts at zero. On the sample, organic-inclusive ROAS runs from **1.635672** to **1.874132**. That is a sensitivity band, not a combined confidence interval for ROAS. "Low" means the low organic scenario, which can be a longer payback.
+
+## Calling it from an agent
+
+The five tools are `compute_channel_metrics`, `estimate_organic_lift`, `retention_effect`, `advertising_value`, and `channel_roi`. [docs/AGENT.md](docs/AGENT.md) is the system-prompt snippet: which tool to call, how to read an interval, and which numbers must not be added together.
+
+OpenAI-style function specs are generated from the MCP server, so the two stay aligned:
+
+```bash
+field-marketing tools
+```
+
+MCP stdio:
+
+```bash
+field-marketing mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "field-marketing": {
+      "command": "field-marketing",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Pass either a `bundle` object or an `input_path`. Do not pass both. A trimmed call:
+
+```json
+{
+  "name": "compute_channel_metrics",
+  "arguments": {
+    "input_path": "examples/sample_series"
+  }
+}
+```
+
+Before quoting a result, read `assumptions`, `warnings`, and the interval. If `assumptions.synthetic` is true, say the dataset is fictional. If organic confidence is low, lead with `roi.paid_only` and show the interval. Do not add fully loaded organic CPI to fully loaded inorganic CPI. Do not call advertising value revenue.
+
+## Example output
+
+The full Markdown report is [examples/sample_series/report.md](examples/sample_series/report.md). The full JSON report is [examples/sample_series/report.json](examples/sample_series/report.json). Headline from that run:
+
+> This synthetic example field-marketing report covers 6 events and $45,900.00 of cost. All money is USD.
+>
+> Tracked installs are 1,125 and estimated organic installs are 665 with unfloored interval 543.3852 to 786.6148 (high, positive). Tracked first purchases are 201 and estimated organic first purchases are 130 with unfloored interval 80.3768 to 179.6232 (medium, positive). Halo multiplier is 1.0.
+>
+> Blended CPI is $25.64. Blended CPFTP is $138.67.
+>
+> Advertising value equivalency is $31,905.00. This is an estimate, and it is excluded from ROI.
+>
+> Paid-only ROAS is 0.246078. Blended ROAS is 0.405234. Organic-inclusive ROAS is 1.754902, with payback at 13.22 days.
+
+The JSON echoes the method, the halo, the CPM table, the variance model, and the limitations next to the numbers. `input_fingerprint` for this series is `a858cf4672cd5d66`.
+
+Two warnings fire on the sample, on purpose:
+
+- `impressions_estimated` — the Milltown mention had no impression count.
+- `shared_region_variance_assumed_independent` — the meetup and the street team are both in Harborlight, on different weeks.
+
+## Input files
+
+A directory contains one file per entity. JSON and CSV are both accepted. Supplying both for the same entity is an error.
+
+| File | Required columns |
+| --- | --- |
+| `events.json` or `events.csv` | id, name, type, region, dates, cost components |
+| `attendance.csv` | attendees, and optionally registered, engaged, leads |
+| `tracked_conversions.csv` | source (`qr`, `promo_code`, `tracked_link`), code, installs, first purchases, revenue |
+| `baselines.csv` | metric, role (`event`, `control`, `pre`), region, count, exposure, exposure unit, window |
+| `retention.csv` | source (`field`, `baseline`, `other_channel`), cohort size, `retained_d1` / `retained_d7` / `retained_d30`, optional cumulative revenue |
+| `media_mentions.csv` | source type, outlet, mention count, optional impressions |
+| `config.json` | halo, z, horizons, CPM benchmarks, margin, ARPU, whether AVE enters ROI |
+
+A single JSON bundle uses the same keys: `events`, `attendance`, `tracked`, `baselines`, `retention`, `media`, `config`.
+
+Event types: `irl_event`, `booth`, `meetup`, `street_team`, `sponsorship`, `campus`, `ambassador`.
+
+Cost is the sum of booth, staffing, travel, swag, sponsorship, production, and other. There is no separate total to keep in sync. Currency other than USD is rejected. `first_purchases` cannot exceed `installs` on a tracked row. Retained users cannot exceed the cohort. An event-region or pre-period baseline must use the event's region, and paired rows must share an exposure unit.
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+ruff check .
+ruff format --check .
+pytest
+```
+
+GitHub Actions runs that same lint and `pytest` on Python 3.11 and 3.12.
+
+The tests check the sample headlines against the formulas above, including the hand identity "organic = event count − baseline count − tracked" where exposure matches. They also check that a missing baseline stays unknown, that halo scales gross lift before tracking is removed, and that advertising value stays out of payback even when it is added to ROAS.
+
+## License
+
+[MIT](LICENSE). Copyright 2026 Alicia Peas / Alicia Naruse.

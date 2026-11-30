@@ -1,0 +1,27 @@
+{
+  "dataset_label": "synthetic_example",
+  "dataset_note": "Fictional field-marketing series created for this repository. Every event, outlet, region, and figure is synthetic. Currency is USD.",
+  "synthetic": true,
+  "currency": "USD",
+  "halo_multiplier": 1.0,
+  "confidence_z": 1.96,
+  "retention_horizons_days": [1, 7, 30],
+  "cpm_benchmarks_usd": {
+    "social": 7.5,
+    "press": 22.0,
+    "earned_media": 15.0,
+    "influencer": 12.0
+  },
+  "impressions_per_mention": {
+    "social": 2500,
+    "press": 40000,
+    "earned_media": 20000,
+    "influencer": 15000
+  },
+  "contribution_margin": 1.0,
+  "default_aov_usd": 40.0,
+  "arpu_per_active_day_usd": 1.5,
+  "ltv_horizon_days": 30,
+  "include_ave_in_roi": false,
+  "organic_method": "auto"
+}
