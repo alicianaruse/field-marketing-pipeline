@@ -2,7 +2,7 @@
   "report_schema_version": "1",
   "package_version": "0.1.0",
   "currency": "USD",
-  "input_fingerprint": "b2e93607e5549516",
+  "input_fingerprint": "afc424ca5d343023",
   "assumptions": {
     "currency": "USD",
     "dataset_label": "synthetic_example",

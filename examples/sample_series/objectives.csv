@@ -1,0 +1,15 @@
+objective_id,event_id,name,metric,target,direction
+obj_redcedar_attendees,evt_redcedar_campus,Draw a full quad shift,attendees,35,at_least
+obj_redcedar_leads,evt_redcedar_campus,Capture ten leads,leads,10,at_least
+obj_redcedar_cost,evt_redcedar_campus,Stay inside the event cap,cost_usd,1000,at_most
+obj_meetup_attendees,evt_harborlight_meetup,Fill the room,attendees,20,at_least
+obj_meetup_cost,evt_harborlight_meetup,Stay inside the event cap,cost_usd,1000,at_most
+obj_street_engagement,evt_harborlight_street,Engage most people who stop,engagement_rate,0.7,at_least
+obj_street_cost,evt_harborlight_street,Stay inside the event cap,cost_usd,1000,at_most
+obj_north_attendees,evt_northline_booth,Staff a busy booth,attendees,70,at_least
+obj_north_nps,evt_northline_booth,Clear a healthy NPS,nps,30,at_least
+obj_north_cost,evt_northline_booth,Stay inside the event cap,cost_usd,1000,at_most
+obj_lake_nps,evt_lakeshore_ambassadors,Earn a promoter-heavy score,nps,30,at_least
+obj_lake_cost,evt_lakeshore_ambassadors,Stay inside the event cap,cost_usd,1000,at_most
+obj_mill_leads,evt_milltown_festival,Capture festival leads,leads,12,at_least
+obj_mill_cost,evt_milltown_festival,Stay inside the event cap,cost_usd,1000,at_most

@@ -6,6 +6,16 @@ from pathlib import Path
 
 from field_marketing.schemas import ChannelBundle
 
+_OPTIONAL_FILES = {
+    "objectives": ("objectives.json", "objectives.csv"),
+    "surveys": ("surveys.json", "surveys.csv"),
+    "survey_themes": ("survey_themes.json", "survey_themes.csv"),
+    "logistics": ("logistics.json", "logistics.csv"),
+    "demographics": ("demographics.json", "demographics.csv"),
+    "exhibitors": ("exhibitors.json", "exhibitors.csv"),
+    "plans": ("plans.json", "plans.csv"),
+}
+
 _FILES = {
     "events": ("events.json", "events.csv"),
     "attendance": ("attendance.json", "attendance.csv"),
@@ -60,6 +70,13 @@ def _load_directory(directory: Path) -> ChannelBundle:
             expected = " or ".join(names)
             raise IngestError(f"missing {expected} in {directory}")
         payload[key] = _read_table(found[0])
+    for key, names in _OPTIONAL_FILES.items():
+        found = [directory / name for name in names if (directory / name).is_file()]
+        if len(found) > 1:
+            joined = ", ".join(path.name for path in found)
+            raise IngestError(f"multiple files supplied for {key}: {joined}")
+        if found:
+            payload[key] = _read_table(found[0])
     config_path = directory / "config.json"
     if config_path.is_file():
         try:

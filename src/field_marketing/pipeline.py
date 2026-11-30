@@ -166,7 +166,21 @@ def run_pipeline(bundle: ChannelBundle) -> ChannelReport:
 def fingerprint(bundle: ChannelBundle) -> str:
     """Order-independent hash of the validated inputs."""
     payload = bundle.model_dump(mode="json")
-    for key in ("events", "attendance", "tracked", "baselines", "retention", "media"):
+    for key in (
+        "events",
+        "attendance",
+        "tracked",
+        "baselines",
+        "retention",
+        "media",
+        "objectives",
+        "surveys",
+        "survey_themes",
+        "logistics",
+        "demographics",
+        "exhibitors",
+        "plans",
+    ):
         payload[key] = sorted(
             payload[key],
             key=lambda row: json.dumps(row, sort_keys=True, separators=(",", ":")),

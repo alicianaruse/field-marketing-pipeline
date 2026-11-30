@@ -75,7 +75,7 @@ def test_module_entrypoint_runs_the_sample():
     assert payload["inputs_summary"]["total_cost_usd"] == 3355
 
 
-def test_openai_tool_specs_name_the_five_tools():
+def test_openai_tool_specs_name_the_tools():
     specs = openai_tool_specs()
     names = [item["function"]["name"] for item in specs]
     assert names == [
@@ -84,6 +84,7 @@ def test_openai_tool_specs_name_the_five_tools():
         "retention_effect",
         "advertising_value",
         "channel_roi",
+        "post_event_report",
     ]
     compute = specs[0]["function"]
     assert "USD" in compute["description"] or "usd" in compute["description"].lower()
@@ -101,6 +102,7 @@ def test_mcp_compute_matches_the_library():
         "retention_effect",
         "advertising_value",
         "channel_roi",
+        "post_event_report",
     }
     bundle = load_bundle(SAMPLE)
     result = asyncio.run(

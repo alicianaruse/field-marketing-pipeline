@@ -353,6 +353,140 @@ class PipelineConfig(BaseModel):
         return self
 
 
+ObjectiveMetric = Literal[
+    "attendees",
+    "registered",
+    "show_rate",
+    "attrition_rate",
+    "engaged",
+    "engagement_rate",
+    "leads",
+    "nps",
+    "satisfaction_mean",
+    "survey_response_rate",
+    "cost_usd",
+    "tracked_installs",
+    "tracked_first_purchases",
+]
+ObjectiveDirection = Literal["at_least", "at_most"]
+VenueFit = Literal["good", "adequate", "poor"]
+TrafficLevel = Literal["low", "adequate", "high"]
+SetupEase = Literal["smooth", "minor_issues", "difficult"]
+ThemeSentiment = Literal["positive", "negative", "mixed"]
+
+
+class EventObjective(BaseModel):
+    """A goal set before the event. Actuals are computed, not typed in."""
+
+    model_config = _MODEL
+
+    objective_id: IdToken
+    event_id: IdToken
+    name: str = Field(min_length=1, max_length=160)
+    metric: ObjectiveMetric
+    target: float
+    direction: ObjectiveDirection = "at_least"
+
+
+class SurveySummary(BaseModel):
+    """Pre-bucketed post-event survey. Promoters, passives, and detractors must sum to responses.
+
+    NPS uses the standard buckets: promoters 9–10, passives 7–8, detractors 0–6.
+    This model does not rescore individual answers.
+    """
+
+    model_config = _MODEL
+
+    survey_id: IdToken
+    event_id: IdToken
+    invitations: NonNegInt
+    responses: NonNegInt
+    promoters: NonNegInt
+    passives: NonNegInt
+    detractors: NonNegInt
+    satisfaction_mean: float | None = Field(
+        None, ge=1, le=5, description="Mean satisfaction on a 1 to 5 scale."
+    )
+    would_return: NonNegInt | None = None
+
+    @model_validator(mode="after")
+    def buckets_match_responses(self) -> Self:
+        if self.responses > self.invitations:
+            raise ValueError(f"{self.survey_id}: responses cannot exceed invitations")
+        counted = self.promoters + self.passives + self.detractors
+        if counted != self.responses:
+            raise ValueError(
+                f"{self.survey_id}: promoters + passives + detractors must equal responses"
+            )
+        if self.would_return is not None and self.would_return > self.responses:
+            raise ValueError(f"{self.survey_id}: would_return cannot exceed responses")
+        return self
+
+
+class SurveyTheme(BaseModel):
+    """A coded open-text theme. Counts are already tallied."""
+
+    model_config = _MODEL
+
+    theme_id: IdToken
+    event_id: IdToken
+    theme: str = Field(min_length=1, max_length=160)
+    sentiment: ThemeSentiment
+    mentions: PosInt
+
+
+class LogisticsNote(BaseModel):
+    """Venue and on-site operations. issues may be a pipe-separated CSV cell."""
+
+    model_config = _MODEL
+
+    event_id: IdToken
+    venue_fit: VenueFit
+    issues: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+    @model_validator(mode="before")
+    @classmethod
+    def split_issues(cls, data: object) -> object:
+        if not isinstance(data, dict) or not isinstance(data.get("issues"), str):
+            return data
+        cleaned = dict(data)
+        raw = cleaned["issues"].strip()
+        cleaned["issues"] = [part.strip() for part in raw.split("|") if part.strip()]
+        return cleaned
+
+
+class DemographicSlice(BaseModel):
+    """One slice of the audience. Slices for an event should not sum past attendance."""
+
+    model_config = _MODEL
+
+    event_id: IdToken
+    segment: str = Field(min_length=1, max_length=80)
+    count: NonNegInt
+
+
+class ExhibitorFeedback(BaseModel):
+    """Sponsor or booth-operator read of the activation. One row per event."""
+
+    model_config = _MODEL
+
+    event_id: IdToken
+    foot_traffic: TrafficLevel
+    lead_quality: TrafficLevel
+    setup: SetupEase
+    notes: str = ""
+
+
+class EventPlan(BaseModel):
+    """Approved spend for one event, in USD, before actuals."""
+
+    model_config = _MODEL
+
+    event_id: IdToken
+    planned_budget_usd: NonNegFloat
+
+
 class ChannelBundle(BaseModel):
     """A complete channel extract: costs, outcomes, baselines, retention, and media."""
 
@@ -364,6 +498,13 @@ class ChannelBundle(BaseModel):
     baselines: list[BaselineObservation]
     retention: list[RetentionCohort]
     media: list[MediaMention]
+    objectives: list[EventObjective] = Field(default_factory=list)
+    surveys: list[SurveySummary] = Field(default_factory=list)
+    survey_themes: list[SurveyTheme] = Field(default_factory=list)
+    logistics: list[LogisticsNote] = Field(default_factory=list)
+    demographics: list[DemographicSlice] = Field(default_factory=list)
+    exhibitors: list[ExhibitorFeedback] = Field(default_factory=list)
+    plans: list[EventPlan] = Field(default_factory=list)
     config: PipelineConfig = Field(default_factory=PipelineConfig)
 
     @model_validator(mode="after")
@@ -487,6 +628,7 @@ def cross_check(bundle: ChannelBundle) -> None:
         require_events=True,
     )
     _check_media(bundle.media, set(events), require_events=True)
+    _check_post_event(bundle, set(events))
 
 
 def _check_events(events: list[Event]) -> None:
@@ -587,6 +729,76 @@ def _check_media(rows: list[MediaMention], event_ids: set[str], *, require_event
     )
     if unknown:
         raise ValueError(f"media mentions reference unknown events: {unknown}")
+
+
+def _check_post_event(bundle: ChannelBundle, event_ids: set[str]) -> None:
+    """Referential checks for the optional post-event inputs."""
+    _require_known(
+        "objective",
+        [row.objective_id for row in bundle.objectives],
+        [row.event_id for row in bundle.objectives],
+        event_ids,
+    )
+    _require_known(
+        "survey",
+        [row.survey_id for row in bundle.surveys],
+        [row.event_id for row in bundle.surveys],
+        event_ids,
+    )
+    if _duplicates([row.event_id for row in bundle.surveys]):
+        raise ValueError("only one survey summary is allowed per event")
+    _require_known(
+        "survey theme",
+        [row.theme_id for row in bundle.survey_themes],
+        [row.event_id for row in bundle.survey_themes],
+        event_ids,
+    )
+    if _duplicates([row.event_id for row in bundle.logistics]):
+        raise ValueError("only one logistics note is allowed per event")
+    unknown_logistics = sorted(
+        {row.event_id for row in bundle.logistics if row.event_id not in event_ids}
+    )
+    if unknown_logistics:
+        raise ValueError(f"logistics reference unknown events: {unknown_logistics}")
+    demo_keys = [(row.event_id, row.segment) for row in bundle.demographics]
+    if len(demo_keys) != len(set(demo_keys)):
+        raise ValueError("duplicate demographic segment for an event")
+    unknown_demo = sorted(
+        {row.event_id for row in bundle.demographics if row.event_id not in event_ids}
+    )
+    if unknown_demo:
+        raise ValueError(f"demographics reference unknown events: {unknown_demo}")
+    if _duplicates([row.event_id for row in bundle.exhibitors]):
+        raise ValueError("only one exhibitor note is allowed per event")
+    unknown_exhibitor = sorted(
+        {row.event_id for row in bundle.exhibitors if row.event_id not in event_ids}
+    )
+    if unknown_exhibitor:
+        raise ValueError(f"exhibitor feedback references unknown events: {unknown_exhibitor}")
+    if _duplicates([row.event_id for row in bundle.plans]):
+        raise ValueError("only one planned budget is allowed per event")
+    unknown_plans = sorted({row.event_id for row in bundle.plans if row.event_id not in event_ids})
+    if unknown_plans:
+        raise ValueError(f"plans reference unknown events: {unknown_plans}")
+    attendance = {row.event_id: row.attendees for row in bundle.attendance}
+    totals: dict[str, int] = {}
+    for row in bundle.demographics:
+        totals[row.event_id] = totals.get(row.event_id, 0) + row.count
+    for event_id, total in sorted(totals.items()):
+        if total > attendance.get(event_id, 0):
+            raise ValueError(
+                f"demographic counts for {event_id} ({total}) exceed attendees "
+                f"({attendance.get(event_id, 0)})"
+            )
+
+
+def _require_known(label: str, ids: list[str], event_refs: list[str], event_ids: set[str]) -> None:
+    dupes = _duplicates(ids)
+    if dupes:
+        raise ValueError(f"duplicate {label} id: {dupes}")
+    unknown = sorted({event_id for event_id in event_refs if event_id not in event_ids})
+    if unknown:
+        raise ValueError(f"{label} references unknown events: {unknown}")
 
 
 def _duplicates(values: list[str]) -> list[str]:
