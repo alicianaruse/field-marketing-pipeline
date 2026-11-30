@@ -27,7 +27,7 @@ def test_cli_json_matches_the_library(capsys):
 def test_cli_halo_override_and_markdown(capsys, tmp_path):
     assert main(["run", "--input", str(SAMPLE), "--format", "json", "--halo", "1.1"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["organic_split"]["installs"]["organic"]["point"] == 844
+    assert payload["organic_split"]["installs"]["organic"]["point"] == 72
     assert payload["assumptions"]["halo_multiplier"] == 1.1
 
     destination = tmp_path / "report.md"
@@ -38,7 +38,8 @@ def test_cli_halo_override_and_markdown(capsys, tmp_path):
     text = destination.read_text(encoding="utf-8")
     assert "Advertising value" in text
     assert "estimate" in text.lower()
-    assert "$45,900.00" in text
+    assert "$3,355.00" in text
+    assert "within cap" in text
     assert "does not pay back" in text
 
 
@@ -71,7 +72,7 @@ def test_module_entrypoint_runs_the_sample():
     )
     assert completed.returncode == 0, completed.stderr
     payload = json.loads(completed.stdout)
-    assert payload["inputs_summary"]["total_cost_usd"] == 45900
+    assert payload["inputs_summary"]["total_cost_usd"] == 3355
 
 
 def test_openai_tool_specs_name_the_five_tools():
@@ -110,7 +111,9 @@ def test_mcp_compute_matches_the_library():
     )
     assert result.is_error is False
     assert result.structured_content is not None
-    assert result.structured_content["cpi"]["blended"]["unit_cost_usd"] == 25.64
+    assert result.structured_content["cpi"]["blended"]["unit_cost_usd"] == 22.37
+    assert result.structured_content["assumptions"]["event_budget_cap_usd"] == 1000
+    assert result.structured_content["events"][0]["over_budget"] is False
     assert result.structured_content["advertising_value"]["included_in_roi"] is False
 
 

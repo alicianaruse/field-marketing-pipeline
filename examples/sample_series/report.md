@@ -1,17 +1,17 @@
 # Field marketing channel report
 
-Currency: USD. Dataset: synthetic_example. Fingerprint: `a858cf4672cd5d66`. Schema: 1. Package: 0.1.0.
+Currency: USD. Dataset: synthetic_example. Fingerprint: `b2e93607e5549516`. Schema: 1. Package: 0.1.0.
 
-Fictional field-marketing series created for this repository. Every event, outlet, region, and figure is synthetic. Currency is USD.
+Fictional small-budget field series. Every event costs under $1,000. Names, regions, and figures are synthetic. Currency is USD.
 
 ## Reading
 
-- This synthetic example field-marketing report covers 6 events and $45,900.00 of cost. All money is USD.
-- Tracked installs are 1,125 and estimated organic installs are 665 with unfloored interval 543.3852 to 786.6148 (high, positive). Tracked first purchases are 201 and estimated organic first purchases are 130 with unfloored interval 80.3768 to 179.6232 (medium, positive). Halo multiplier is 1.0. The organic point is floored at zero; the interval is not.
-- Fully loaded inorganic CPI is $40.80 and fully loaded organic CPI is $69.02. Blended CPI is $25.64. Fully loaded inorganic CPFTP is $228.36, organic CPFTP is $353.08, and blended CPFTP is $138.67. The fully loaded figures are alternative readings of the same spend, not additive.
-- Retention versus baseline: D1 field 50.00% vs baseline 40.00% (difference 10.00%, medium); D7 field 40.00% vs baseline 25.00% (difference 15.00%, high); D30 field 20.00% vs baseline 12.00% (difference 8.00%, medium). Incremental LTV implied by the retention-rate gap is $4.26 per field user (modeled_from_retention_rate_difference).
-- Advertising value equivalency is $31,905.00. This is an estimate from impressions and CPM benchmarks, and it is excluded from ROI.
-- Paid-only ROAS is 0.246078 on tracked first purchases (does not pay back within the horizon). Blended ROAS is 0.405234 (does not pay back within the horizon). Organic-inclusive ROAS is 1.754902 using observed_field_cohort_gross_ltv (payback 13.22 days). Compare paid-only with channels that count only tracked conversions, and organic-inclusive with channels that claim the full value of acquired users.
+- This synthetic example field-marketing report covers 6 events and $3,355.00 of cost. All money is USD. Every event is within the $1,000.00 per-event budget cap.
+- Tracked installs are 93 and estimated organic installs are 57 with unfloored interval 22.9388 to 91.0612 (medium, positive). Tracked first purchases are 19 and estimated organic first purchases are 13 with unfloored interval -1.9269 to 27.9269 (low, indeterminate). Halo multiplier is 1.0. The organic point is floored at zero; the interval is not.
+- Fully loaded inorganic CPI is $36.08 and fully loaded organic CPI is $58.86. Blended CPI is $22.37. Fully loaded inorganic CPFTP is $176.58, organic CPFTP is $258.08, and blended CPFTP is $104.84. The fully loaded figures are alternative readings of the same spend, not additive.
+- Retention versus baseline: D1 field 50.00% vs baseline 40.00% (difference 10.00%, low); D7 field 40.00% vs baseline 25.00% (difference 15.00%, medium); D30 field 20.00% vs baseline 12.00% (difference 8.00%, medium). Incremental LTV implied by the retention-rate gap is $4.26 per field user (modeled_from_retention_rate_difference).
+- Advertising value equivalency is $509.25. This is an estimate from impressions and CPM benchmarks, and it is excluded from ROI.
+- Paid-only ROAS is 0.202683 on tracked first purchases (does not pay back within the horizon). Blended ROAS is 0.341360 (does not pay back within the horizon). Organic-inclusive ROAS is 1.430700 using observed_field_cohort_gross_ltv (payback 18.14 days). Compare paid-only with channels that count only tracked conversions, and organic-inclusive with channels that claim the full value of acquired users.
 - Warnings on this run: impressions_estimated, shared_region_variance_assumed_independent.
 
 ## Assumptions
@@ -23,6 +23,7 @@ Fictional field-marketing series created for this repository. Every event, outle
 - ARPU per active day: $1.50
 - LTV horizon: 30 days
 - Advertising value in ROI: no
+- Per-event budget cap: $1,000.00
 - CPM benchmarks (USD): earned_media $15.00, influencer $12.00, press $22.00, social $7.50
 
 Gross incremental outcomes equal (event-region rate - baseline rate) times event exposure times the halo multiplier. The rate is count divided by exposure. Exposure is an analyst-supplied denominator, such as thousand person-days, and is not inferred from the dates. The preferred baseline is a control region observed over the same window. If no control row exists, the baseline is the pre-period for that event. Inorganic outcomes are tracked installs or first purchases from QR codes, promo codes, and tracked links. Organic equals max(0, gross incremental - tracked outcomes on events that have a baseline). The reported interval is the unfloored estimate plus or minus z times the standard error, so it may fall below zero. Counts are treated as independent Poisson draws and exposure is treated as known. Rolled-up standard errors add in quadrature.
@@ -51,10 +52,10 @@ Payback uses contribution after the configured margin. Day-0 contribution is fir
 ## Cost and reach
 
 - Events: 6
-- Total cost: $45,900.00
-- Attendees: 11,510 ($3.99 per attendee)
-- Engaged: 2,480 ($18.51 per engaged person)
-- Leads: 870
+- Total cost: $3,355.00
+- Attendees: 322 ($10.42 per attendee)
+- Engaged: 162 ($20.71 per engaged person)
+- Leads: 56
 
 ## CPI and CPFTP
 
@@ -62,8 +63,8 @@ Organic and inorganic unit costs are fully loaded alternative readings of the sa
 
 | Metric | Organic, fully loaded | Inorganic, fully loaded | Blended |
 | --- | ---: | ---: | ---: |
-| CPI | $69.02 | $40.80 | $25.64 |
-| CPFTP | $353.08 | $228.36 | $138.67 |
+| CPI | $58.86 | $36.08 | $22.37 |
+| CPFTP | $258.08 | $176.58 | $104.84 |
 
 ## Organic and inorganic split
 
@@ -71,25 +72,25 @@ Variance model: `independent_poisson_counts_known_exposure`. Install method: `mi
 
 | Outcome | Tracked | Organic point | Unfloored interval | Confidence |
 | --- | ---: | ---: | --- | --- |
-| Installs | 1,125 | 665 | 543.3852 to 786.6148 | high |
-| First purchases | 201 | 130 | 80.3768 to 179.6232 | medium |
+| Installs | 93 | 57 | 22.9388 to 91.0612 | medium |
+| First purchases | 19 | 13 | -1.9269 to 27.9269 | low |
 
 Tracked counts are observed. Organic points are floored at zero. Intervals are not.
 
 | Event | Metric | Method | Baseline | Tracked | Organic point | Interval |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| evt_redcedar_campus | installs | event_vs_control | prairie (control) | 95 | 65 | 27.8116 to 102.1884 |
-| evt_redcedar_campus | first_purchases | event_vs_control | prairie (control) | 16 | 12 | -2.1338 to 26.1338 |
-| evt_harborlight_meetup | installs | event_vs_control | inland (control) | 70 | 30 | -1.6041 to 61.6041 |
-| evt_harborlight_meetup | first_purchases | event_vs_control | inland (control) | 15 | 9 | -4.5793 to 22.5793 |
-| evt_harborlight_street | installs | event_vs_control | inland (control) | 170 | 70 | 21.9900 to 118.0100 |
-| evt_harborlight_street | first_purchases | event_vs_control | inland (control) | 28 | 20 | 1.2003 to 38.7997 |
-| evt_northline_booth | installs | event_vs_control | southline (control) | 450 | 250 | 174.0895 to 325.9105 |
-| evt_northline_booth | first_purchases | event_vs_control | southline (control) | 88 | 52 | 20.3959 to 83.6041 |
-| evt_lakeshore_ambassadors | installs | event_vs_control | ridge (control) | 70 | 20 | -9.7249 to 49.7249 |
-| evt_lakeshore_ambassadors | first_purchases | event_vs_control | ridge (control) | 15 | 6 | -6.2402 to 18.2402 |
-| evt_milltown_festival | installs | pre_post | milltown (pre) | 270 | 230 | 171.2000 to 288.8000 |
-| evt_milltown_festival | first_purchases | pre_post | milltown (pre) | 39 | 31 | 6.9950 to 55.0050 |
+| evt_redcedar_campus | installs | event_vs_control | prairie (control) | 10 | 6 | -5.7600 to 17.7600 |
+| evt_redcedar_campus | first_purchases | event_vs_control | prairie (control) | 2 | 2 | -3.5437 to 7.5437 |
+| evt_harborlight_meetup | installs | event_vs_control | inland (control) | 8 | 2 | -7.9941 to 11.9941 |
+| evt_harborlight_meetup | first_purchases | event_vs_control | inland (control) | 2 | 2 | -2.8010 to 6.8010 |
+| evt_harborlight_street | installs | event_vs_control | inland (control) | 20 | 10 | -5.4331 to 25.4331 |
+| evt_harborlight_street | first_purchases | event_vs_control | inland (control) | 3 | 3 | -3.1981 to 9.1981 |
+| evt_northline_booth | installs | event_vs_control | southline (control) | 28 | 18 | -0.5942 to 36.5942 |
+| evt_northline_booth | first_purchases | event_vs_control | southline (control) | 6 | 2 | -5.8400 to 9.8400 |
+| evt_lakeshore_ambassadors | installs | event_vs_control | ridge (control) | 9 | 3 | -6.6020 to 12.6020 |
+| evt_lakeshore_ambassadors | first_purchases | event_vs_control | ridge (control) | 2 | 2 | -2.8010 to 6.8010 |
+| evt_milltown_festival | installs | pre_post | milltown (pre) | 18 | 18 | 2.3200 to 33.6800 |
+| evt_milltown_festival | first_purchases | pre_post | milltown (pre) | 4 | 2 | -4.7896 to 8.7896 |
 
 ## Retention
 
@@ -97,19 +98,19 @@ Expected active days treat retention as a step function. The days after the prev
 
 | Horizon | Field | Baseline | Other channel | Difference | Interval | Confidence |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| D1 | 50.00% | 40.00% | 45.00% | 10.00% | 6.84% to 13.16% | medium |
-| D7 | 40.00% | 25.00% | 30.00% | 15.00% | 12.04% to 17.96% | high |
-| D30 | 20.00% | 12.00% | 15.00% | 8.00% | 5.66% to 10.34% | medium |
+| D1 | 50.00% | 40.00% | 45.00% | 10.00% | -0.49% to 20.49% | low |
+| D7 | 40.00% | 25.00% | 30.00% | 15.00% | 5.13% to 24.87% | medium |
+| D30 | 20.00% | 12.00% | 15.00% | 8.00% | 0.17% to 15.83% | medium |
 
-- Field cohort size: 1,790
-- Baseline cohort size: 2,000
-- Other channel (paid_social) size: 1,000
+- Field cohort size: 150
+- Baseline cohort size: 200
+- Other channel (paid_social) size: 100
 - Expected active days, field: 7.500000
 - Expected active days, baseline: 4.660000
-- Incremental LTV from the retention gap: $4.26 per user (modeled_from_retention_rate_difference), $7,625.40 on the field cohort
-- Observed LTV per field user: $45.00
-- Observed LTV per baseline user: $30.00
-- Observed LTV difference: $15.00 per user
+- Incremental LTV from the retention gap: $4.26 per user (modeled_from_retention_rate_difference), $639.00 on the field cohort
+- Observed LTV per field user: $32.00
+- Observed LTV per baseline user: $22.00
+- Observed LTV difference: $10.00 per user
 
 The retention-gap LTV is the modeled active-day difference. The observed LTV difference also includes spend that is not explained by the retention curve. Organic-inclusive ROI uses observed gross LTV per acquired user when that revenue is present, because that is the comparable 'value of users this channel acquired' figure.
 
@@ -117,15 +118,15 @@ The retention-gap LTV is the modeled active-day difference. The observed LTV dif
 
 Advertising value equivalency is an estimate: impressions divided by 1,000, times a configurable CPM benchmark. Rows without impressions use impressions_per_mention times mention count, and those rows are flagged. This is not cash received, not incremental profit, and not a substitute for customer revenue. It is excluded from ROI unless include_ave_in_roi is true.
 
-Total estimated advertising value: $31,905.00 on 1,800,000 impressions and 74 mentions.
+Total estimated advertising value: $509.25 on 32,500 impressions and 17 mentions.
 
 | Mention | Outlet | Type | Impressions | Estimated inputs | CPM | Value |
 | --- | --- | --- | ---: | --- | ---: | ---: |
-| med_harborlight_social | Harborlight Photo Desk | social | 180,000 | no | $7.50 | $1,350.00 |
-| med_lakeshore_influencer | Lakeshore Local Guide | influencer | 90,000 | no | $12.00 | $1,080.00 |
-| med_milltown_earned | Milltown Calendar Roundup | earned_media | 80,000 | yes | $15.00 | $1,200.00 |
-| med_northline_press | Northline Gazette | press | 1,200,000 | no | $22.00 | $26,400.00 |
-| med_redcedar_social | Redcedar Campus Wire | social | 250,000 | no | $7.50 | $1,875.00 |
+| med_harborlight_social | Harborlight Photo Desk | social | 3,500 | no | $7.50 | $26.25 |
+| med_lakeshore_influencer | Lakeshore Local Guide | influencer | 4,000 | no | $12.00 | $48.00 |
+| med_milltown_earned | Milltown Calendar Roundup | earned_media | 4,000 | yes | $15.00 | $60.00 |
+| med_northline_press | Northline Gazette | press | 15,000 | no | $22.00 | $330.00 |
+| med_redcedar_social | Redcedar Campus Wire | social | 6,000 | no | $7.50 | $45.00 |
 
 ## Return on channel cost
 
@@ -133,13 +134,13 @@ ROAS and payback bands rerun each view at the low and high ends of the organic i
 
 Payback uses contribution after the configured margin. Day-0 contribution is first-purchase revenue only. In the organic-inclusive view, value after day 0 is realized in a straight line across ltv_horizon_days. Payback is 0 when day-0 contribution already covers cost, and it is null when contribution through the horizon never covers cost. Advertising value is never included in payback.
 
-Average order value: $56.1940 (tracked_first_purchases). LTV used for the organic-inclusive view: $45.00 (observed_field_cohort_gross_ltv). Day-0 first-purchase revenue: $18,600.22.
+Average order value: $35.7895 (tracked_first_purchases). LTV used for the organic-inclusive view: $32.00 (observed_field_cohort_gross_ltv). Day-0 first-purchase revenue: $1,145.26.
 
 | View | Revenue | ROAS | ROAS at organic low | ROAS at organic high | ROI | Payback |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| paid_only | $11,295.00 | 0.246078 | 0.246078 | 0.246078 | -0.753922 | does not pay back |
-| blended | $18,600.22 | 0.405234 | 0.344481 | 0.465986 | -0.594766 | does not pay back |
-| organic_inclusive | $80,550.00 | 1.754902 | 1.635672 | 1.874132 | 0.754902 | 13.22 days |
+| paid_only | $680.00 | 0.202683 | 0.202683 | 0.202683 | -0.797317 | does not pay back |
+| blended | $1,145.26 | 0.341360 | 0.202683 | 0.500593 | -0.658640 | does not pay back |
+| organic_inclusive | $4,800.00 | 1.430700 | 1.105825 | 1.755576 | 0.430700 | 18.14 days |
 
 - Paid only: tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions.
 - Blended: (tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval.
@@ -147,14 +148,14 @@ Average order value: $56.1940 (tracked_first_purchases). LTV used for the organi
 
 ## Events
 
-| Event | Type | Region | Cost | Tracked installs | Organic installs | Blended CPI | Tracked FTP | Organic FTP |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Redcedar College quad activation | campus | redcedar | $3,700.00 | 95 | 65 | $23.13 | 16 | 12 |
-| Harborlight Hall meetup | meetup | harborlight | $1,800.00 | 70 | 30 | $18.00 | 15 | 9 |
-| Harborlight waterfront street team | street_team | harborlight | $3,800.00 | 170 | 70 | $15.83 | 28 | 20 |
-| Northline Expo booth | booth | northline | $18,000.00 | 450 | 250 | $25.71 | 88 | 52 |
-| Lakeshore ambassador weekend | ambassador | lakeshore | $1,600.00 | 70 | 20 | $17.78 | 15 | 6 |
-| Milltown community festival sponsorship | sponsorship | milltown | $17,000.00 | 270 | 230 | $34.00 | 39 | 31 |
+| Event | Type | Region | Cost | Budget | Tracked installs | Organic installs | Blended CPI | Tracked FTP | Organic FTP |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Redcedar College quad activation | campus | redcedar | $570.00 | within cap | 10 | 6 | $35.63 | 2 | 2 |
+| Harborlight Hall meetup | meetup | harborlight | $270.00 | within cap | 8 | 2 | $27.00 | 2 | 2 |
+| Harborlight waterfront street team | street_team | harborlight | $570.00 | within cap | 20 | 10 | $19.00 | 3 | 3 |
+| Northline community fair booth | booth | northline | $890.00 | within cap | 28 | 18 | $19.35 | 6 | 2 |
+| Lakeshore ambassador weekend | ambassador | lakeshore | $245.00 | within cap | 9 | 3 | $20.42 | 2 | 2 |
+| Milltown community festival sponsorship | sponsorship | milltown | $810.00 | within cap | 18 | 18 | $22.50 | 4 | 2 |
 
 ## Warnings
 

@@ -1,4 +1,4 @@
 cohort_id,source,event_id,channel_label,cohort_size,retained_d1,retained_d7,retained_d30,cumulative_revenue_usd
-coh_field,field,,field_acquired,1790,895,716,358,80550
-coh_baseline,baseline,,baseline_population,2000,800,500,240,60000
-coh_other_paid_social,other_channel,,paid_social,1000,450,300,150,36000
+coh_field,field,,field_acquired,150,75,60,30,4800
+coh_baseline,baseline,,baseline_population,200,80,50,24,4400
+coh_other_paid_social,other_channel,,paid_social,100,45,30,15,2600

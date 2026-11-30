@@ -1,6 +1,6 @@
 {
   "dataset_label": "synthetic_example",
-  "dataset_note": "Fictional field-marketing series created for this repository. Every event, outlet, region, and figure is synthetic. Currency is USD.",
+  "dataset_note": "Fictional small-budget field series. Every event costs under $1,000. Names, regions, and figures are synthetic. Currency is USD.",
   "synthetic": true,
   "currency": "USD",
   "halo_multiplier": 1.0,
@@ -13,15 +13,16 @@
     "influencer": 12.0
   },
   "impressions_per_mention": {
-    "social": 2500,
-    "press": 40000,
-    "earned_media": 20000,
-    "influencer": 15000
+    "social": 500,
+    "press": 4000,
+    "earned_media": 2000,
+    "influencer": 2500
   },
   "contribution_margin": 1.0,
   "default_aov_usd": 40.0,
   "arpu_per_active_day_usd": 1.5,
   "ltv_horizon_days": 30,
   "include_ave_in_roi": false,
-  "organic_method": "auto"
+  "organic_method": "auto",
+  "event_budget_cap_usd": 1000
 }

@@ -9,7 +9,8 @@ def build_narrative(report: ChannelReport) -> list[str]:
     lines = [
         (
             f"This {synthetic}field-marketing report covers {summary.events} events and "
-            f"{_money(summary.total_cost_usd)} of cost. All money is USD."
+            f"{_money(summary.total_cost_usd)} of cost. All money is USD. "
+            f"{_budget_sentence(report)}"
         ),
         _organic_sentence(report),
         _unit_cost_sentence(report),
@@ -21,6 +22,19 @@ def build_narrative(report: ChannelReport) -> list[str]:
         codes = ", ".join(item.code for item in report.warnings)
         lines.append(f"Warnings on this run: {codes}.")
     return lines
+
+
+def _budget_sentence(report: ChannelReport) -> str:
+    cap = report.assumptions.event_budget_cap_usd
+    if cap is None:
+        return "No per-event budget cap is set."
+    over = [event.event_id for event in report.events if event.over_budget]
+    if not over:
+        return f"Every event is within the {_money(cap)} per-event budget cap."
+    listed = ", ".join(over)
+    if len(over) == 1:
+        return f"1 event exceeds the {_money(cap)} per-event budget cap: {listed}."
+    return f"{len(over)} events exceed the {_money(cap)} per-event budget cap: {listed}."
 
 
 def _organic_sentence(report: ChannelReport) -> str:

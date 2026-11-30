@@ -30,6 +30,7 @@ WarningCode = Literal[
     "zero_inorganic_outcomes",
     "duplicate_tracking_code",
     "organic_inclusive_without_ltv",
+    "event_over_budget",
 ]
 
 _MODEL = ConfigDict(extra="forbid")
@@ -255,6 +256,8 @@ class EventSummary(BaseModel):
     organic_first_purchases: float | None
     blended_cpi_usd: float | None
     blended_cpftp_usd: float | None
+    budget_cap_usd: float | None
+    over_budget: bool
 
 
 class InputsSummary(BaseModel):
@@ -298,6 +301,7 @@ class Assumptions(BaseModel):
     arpu_per_active_day_usd: float
     ltv_horizon_days: int
     include_ave_in_roi: bool
+    event_budget_cap_usd: float | None
     active_day_model: str
     advertising_value_note: str
     payback_note: str

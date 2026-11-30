@@ -13,22 +13,22 @@ def test_sample_headlines_match_the_documented_arithmetic():
     report = run_pipeline(load_bundle(SAMPLE))
     summary = report.inputs_summary
     assert summary.events == 6
-    assert summary.total_cost_usd == 45900
-    assert summary.tracked_installs == 1125
-    assert summary.tracked_first_purchases == 201
-    assert summary.tracked_first_purchase_revenue_usd == 11295
-    assert summary.attendees == 11510
-    assert summary.engaged == 2480
-    assert summary.cost_per_attendee_usd == 3.99
-    assert summary.cost_per_engaged_usd == 18.51
+    assert summary.total_cost_usd == 3355
+    assert summary.tracked_installs == 93
+    assert summary.tracked_first_purchases == 19
+    assert summary.tracked_first_purchase_revenue_usd == 680
+    assert summary.attendees == 322
+    assert summary.engaged == 162
+    assert summary.cost_per_attendee_usd == 10.42
+    assert summary.cost_per_engaged_usd == 20.71
 
     installs = report.organic_split.installs
     purchases = report.organic_split.first_purchases
-    assert installs.organic is not None and installs.organic.point == 665
-    assert purchases.organic is not None and purchases.organic.point == 130
+    assert installs.organic is not None and installs.organic.point == 57
+    assert purchases.organic is not None and purchases.organic.point == 13
     assert installs.method == "mixed"
     assert purchases.method == "mixed"
-    assert installs.tracked_subtracted == 1125
+    assert installs.tracked_subtracted == 93
     assert installs.tracked_not_in_baseline == 0
 
     by_event = {
@@ -36,13 +36,13 @@ def test_sample_headlines_match_the_documented_arithmetic():
         for row in report.organic_split.by_event
         if row.organic is not None
     }
-    assert by_event[("evt_redcedar_campus", "installs")] == 65
-    assert by_event[("evt_harborlight_meetup", "installs")] == 30
-    assert by_event[("evt_harborlight_street", "installs")] == 70
-    assert by_event[("evt_northline_booth", "installs")] == 250
-    assert by_event[("evt_lakeshore_ambassadors", "installs")] == 20
-    assert by_event[("evt_milltown_festival", "installs")] == 230
-    assert by_event[("evt_milltown_festival", "first_purchases")] == 31
+    assert by_event[("evt_redcedar_campus", "installs")] == 6
+    assert by_event[("evt_harborlight_meetup", "installs")] == 2
+    assert by_event[("evt_harborlight_street", "installs")] == 10
+    assert by_event[("evt_northline_booth", "installs")] == 18
+    assert by_event[("evt_lakeshore_ambassadors", "installs")] == 3
+    assert by_event[("evt_milltown_festival", "installs")] == 18
+    assert by_event[("evt_milltown_festival", "first_purchases")] == 2
     milltown = next(
         row
         for row in report.organic_split.by_event
@@ -56,12 +56,12 @@ def test_sample_headlines_match_the_documented_arithmetic():
     )
     assert northline.method == "event_vs_control"
 
-    assert report.cpi.inorganic.unit_cost_usd == 40.8
-    assert report.cpi.organic.unit_cost_usd == 69.02
-    assert report.cpi.blended.unit_cost_usd == 25.64
-    assert report.cpftp.inorganic.unit_cost_usd == 228.36
-    assert report.cpftp.organic.unit_cost_usd == 353.08
-    assert report.cpftp.blended.unit_cost_usd == 138.67
+    assert report.cpi.inorganic.unit_cost_usd == 36.08
+    assert report.cpi.organic.unit_cost_usd == 58.86
+    assert report.cpi.blended.unit_cost_usd == 22.37
+    assert report.cpftp.inorganic.unit_cost_usd == 176.58
+    assert report.cpftp.organic.unit_cost_usd == 258.08
+    assert report.cpftp.blended.unit_cost_usd == 104.84
     assert "not additive" in report.cpi.reading
 
     d1, d7, d30 = report.retention.horizons
@@ -69,30 +69,30 @@ def test_sample_headlines_match_the_documented_arithmetic():
     assert (d7.field_rate, d7.baseline_rate, d7.difference_vs_baseline) == (0.4, 0.25, 0.15)
     assert (d30.field_rate, d30.baseline_rate, d30.difference_vs_baseline) == (0.2, 0.12, 0.08)
     assert report.retention.incremental_ltv_per_user_usd == 4.26
-    assert report.retention.modeled_incremental_ltv_total_usd == 7625.4
-    assert report.retention.observed_ltv_per_user_field_usd == 45
-    assert report.retention.observed_ltv_difference_per_user_usd == 15
+    assert report.retention.modeled_incremental_ltv_total_usd == 639
+    assert report.retention.observed_ltv_per_user_field_usd == 32
+    assert report.retention.observed_ltv_difference_per_user_usd == 10
     assert report.retention.other_channel_label == "paid_social"
 
-    assert report.advertising_value.total_value_usd == 31905
-    assert report.advertising_value.total_impressions == 1_800_000
+    assert report.advertising_value.total_value_usd == 509.25
+    assert report.advertising_value.total_impressions == 32_500
     assert report.advertising_value.included_in_roi is False
     earned = next(
         line for line in report.advertising_value.lines if line.mention_id == "med_milltown_earned"
     )
     assert earned.impressions_are_estimated is True
-    assert earned.impressions == 80000
-    assert earned.value_usd == 1200
+    assert earned.impressions == 4000
+    assert earned.value_usd == 60
 
-    raw_aov = 11295 / 201
-    raw_blended = 11295 + 130 * raw_aov
-    assert report.roi.aov_usd == 56.194
+    raw_aov = 680 / 19
+    raw_blended = 680 + 13 * raw_aov
+    assert report.roi.aov_usd == 35.7895
     assert report.roi.blended.revenue_usd == money(raw_blended)
-    assert report.roi.paid_only.roas == rate(11295 / 45900)
-    assert report.roi.blended.roas == rate(raw_blended / 45900)
-    assert report.roi.organic_inclusive.revenue_usd == 80550
-    assert report.roi.organic_inclusive.roas == rate(80550 / 45900)
-    assert report.roi.organic_inclusive.payback_days == 13.22
+    assert report.roi.paid_only.roas == rate(680 / 3355)
+    assert report.roi.blended.roas == rate(raw_blended / 3355)
+    assert report.roi.organic_inclusive.revenue_usd == 4800
+    assert report.roi.organic_inclusive.roas == rate(4800 / 3355)
+    assert report.roi.organic_inclusive.payback_days == 18.14
     assert report.roi.paid_only.pays_back_within_horizon is False
     assert report.roi.organic_inclusive.pays_back_within_horizon is True
     assert report.roi.ltv_source == "observed_field_cohort_gross_ltv"
@@ -108,7 +108,10 @@ def test_sample_headlines_match_the_documented_arithmetic():
         "shared_region_variance_assumed_independent",
     ]
     assert report.events[0].event_id == "evt_redcedar_campus"
-    assert report.events[0].blended_cpi_usd == 23.13
+    assert report.events[0].blended_cpi_usd == 35.63
+    assert report.assumptions.event_budget_cap_usd == 1000
+    assert all(event.cost_usd < 1000 for event in report.events)
+    assert all(event.over_budget is False for event in report.events)
     assert "USD" in report.narrative[0]
     assert "estimate" in " ".join(report.narrative).lower()
 
