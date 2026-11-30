@@ -1,0 +1,12 @@
+event_id,segment,count
+evt_redcedar_campus,students,28
+evt_redcedar_campus,campus_staff,12
+evt_harborlight_meetup,neighbors,12
+evt_harborlight_meetup,members,6
+evt_harborlight_street,passersby,60
+evt_northline_booth,families,50
+evt_northline_booth,local_vendors,10
+evt_northline_booth,other,20
+evt_lakeshore_ambassadors,residents,24
+evt_milltown_festival,fairgoers,70
+evt_milltown_festival,volunteers,10

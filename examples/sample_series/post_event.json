@@ -1,0 +1,2328 @@
+{
+  "report_schema_version": "1",
+  "package_version": "0.1.0",
+  "currency": "USD",
+  "dataset_label": "synthetic_example",
+  "synthetic": true,
+  "input_fingerprint": "afc424ca5d343023",
+  "focused_event_id": null,
+  "series": {
+    "event_count": 6,
+    "verdict": "repeat",
+    "verdict_score": 0.842857,
+    "total_cost_usd": 3355.0,
+    "planned_cost_usd": 3250.0,
+    "attendees": 322,
+    "registered_for_show_rate": 174,
+    "attended_from_registration": 150,
+    "walk_up_attendees": 172,
+    "show_rate": 0.862069,
+    "attrition_rate": 0.137931,
+    "engaged": 162,
+    "engagement_rate": 0.503106,
+    "leads": 56,
+    "tracked_installs": 93,
+    "organic_installs": 57.0,
+    "organic_installs_low": 22.9388,
+    "organic_installs_high": 91.0612,
+    "organic_installs_confidence": "medium",
+    "tracked_first_purchases": 19,
+    "organic_first_purchases": 13.0,
+    "organic_first_purchases_confidence": "low",
+    "survey": {
+      "invitations": 228,
+      "responses": 68,
+      "response_rate": 0.298246,
+      "promoters": 33,
+      "passives": 19,
+      "detractors": 16,
+      "nps": 25.0,
+      "satisfaction_mean": 4.013235,
+      "would_return_rate": 0.647059,
+      "themes": [
+        {
+          "theme": "Staff were easy to talk to",
+          "sentiment": "positive",
+          "mentions": 6
+        },
+        {
+          "theme": "Wi-Fi dropped at the booth",
+          "sentiment": "negative",
+          "mentions": 4
+        },
+        {
+          "theme": "Booth was hard to find",
+          "sentiment": "negative",
+          "mentions": 3
+        }
+      ]
+    },
+    "objectives_met": 10,
+    "objectives_scored": 14,
+    "events_over_cap": 0,
+    "budget_cap_usd": 1000.0,
+    "advertising_value_usd": 509.25,
+    "tracked_revenue_usd": 680.0,
+    "first_order_position": "in_the_red",
+    "roi_paid_only": {
+      "name": "paid_only",
+      "revenue_usd": 680.0,
+      "contribution_usd": 680.0,
+      "cost_usd": 3355.0,
+      "roas": 0.202683,
+      "roi": -0.797317,
+      "roas_at_organic_low": 0.202683,
+      "roas_at_organic_high": 0.202683,
+      "roi_at_organic_low": -0.797317,
+      "roi_at_organic_high": -0.797317,
+      "payback_days": null,
+      "pays_back_within_horizon": false,
+      "payback_days_at_organic_low": null,
+      "payback_days_at_organic_high": null,
+      "pays_back_at_organic_low": false,
+      "pays_back_at_organic_high": false,
+      "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+    },
+    "roi_blended": {
+      "name": "blended",
+      "revenue_usd": 1145.26,
+      "contribution_usd": 1145.26,
+      "cost_usd": 3355.0,
+      "roas": 0.34136,
+      "roi": -0.65864,
+      "roas_at_organic_low": 0.202683,
+      "roas_at_organic_high": 0.500593,
+      "roi_at_organic_low": -0.797317,
+      "roi_at_organic_high": -0.499407,
+      "payback_days": null,
+      "pays_back_within_horizon": false,
+      "payback_days_at_organic_low": null,
+      "payback_days_at_organic_high": null,
+      "pays_back_at_organic_low": false,
+      "pays_back_at_organic_high": false,
+      "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+    },
+    "roi_organic_inclusive": {
+      "name": "organic_inclusive",
+      "revenue_usd": 4800.0,
+      "contribution_usd": 4800.0,
+      "cost_usd": 3355.0,
+      "roas": 1.4307,
+      "roi": 0.4307,
+      "roas_at_organic_low": 1.105825,
+      "roas_at_organic_high": 1.755576,
+      "roi_at_organic_low": 0.105825,
+      "roi_at_organic_high": 0.755576,
+      "payback_days": 18.14,
+      "pays_back_within_horizon": true,
+      "payback_days_at_organic_low": 26.48,
+      "payback_days_at_organic_high": 11.94,
+      "pays_back_at_organic_low": true,
+      "pays_back_at_organic_high": true,
+      "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+    },
+    "funnel": [
+      {
+        "name": "pre_registered",
+        "count": 174.0,
+        "rate_from_previous": null,
+        "note": "Pre-registration only. Walk-ups are not in this stage."
+      },
+      {
+        "name": "attended",
+        "count": 322.0,
+        "rate_from_previous": 1.0,
+        "note": "All attendance, including walk-ups."
+      },
+      {
+        "name": "engaged",
+        "count": 162.0,
+        "rate_from_previous": 0.503106,
+        "note": "Conversation, demo, or badge scan."
+      },
+      {
+        "name": "leads",
+        "count": 56.0,
+        "rate_from_previous": 0.345679,
+        "note": "Captured leads."
+      },
+      {
+        "name": "tracked_installs",
+        "count": 93.0,
+        "rate_from_previous": 1.660714,
+        "note": "Inorganic installs from QR, promo codes, and links."
+      },
+      {
+        "name": "organic_installs",
+        "count": 57.0,
+        "rate_from_previous": null,
+        "note": "Estimated organic installs. Not a subset of leads."
+      },
+      {
+        "name": "tracked_first_purchases",
+        "count": 19.0,
+        "rate_from_previous": 0.204301,
+        "note": "Inorganic first purchases."
+      },
+      {
+        "name": "organic_first_purchases",
+        "count": 13.0,
+        "rate_from_previous": null,
+        "note": "Estimated organic first purchases."
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "evt_redcedar_campus",
+      "name": "Redcedar College quad activation",
+      "event_type": "campus",
+      "region": "redcedar",
+      "start_date": "2026-03-04",
+      "end_date": "2026-03-05",
+      "verdict": "repeat",
+      "verdict_score": 0.833333,
+      "objectives": [
+        {
+          "objective_id": "obj_redcedar_attendees",
+          "name": "Draw a full quad shift",
+          "metric": "attendees",
+          "direction": "at_least",
+          "target": 35.0,
+          "actual": 40.0,
+          "variance": 5.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_redcedar_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 570.0,
+          "variance": -430.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_redcedar_leads",
+          "name": "Capture ten leads",
+          "metric": "leads",
+          "direction": "at_least",
+          "target": 10.0,
+          "actual": 8.0,
+          "variance": -2.0,
+          "status": "missed"
+        }
+      ],
+      "objectives_met": 2,
+      "objectives_scored": 3,
+      "registered": 50,
+      "attendees": 40,
+      "show_rate": 0.8,
+      "attrition_rate": 0.2,
+      "attendance_note": "Show rate is attendees divided by pre-registrations.",
+      "engaged": 16,
+      "engagement_rate": 0.4,
+      "leads": 8,
+      "lead_rate": 0.5,
+      "demographics": [
+        {
+          "segment": "campus_staff",
+          "count": 12
+        },
+        {
+          "segment": "students",
+          "count": 28
+        }
+      ],
+      "survey": {
+        "invitations": 40,
+        "responses": 18,
+        "response_rate": 0.45,
+        "promoters": 10,
+        "passives": 5,
+        "detractors": 3,
+        "nps": 38.888889,
+        "satisfaction_mean": 4.2,
+        "would_return_rate": 0.777778,
+        "themes": [
+          {
+            "theme": "Staff were easy to talk to",
+            "sentiment": "positive",
+            "mentions": 6
+          }
+        ]
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 50.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 40.0,
+          "rate_from_previous": 0.8,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 16.0,
+          "rate_from_previous": 0.4,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 8.0,
+          "rate_from_previous": 0.5,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 10.0,
+          "rate_from_previous": 1.25,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 6.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": 0.2,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 10,
+      "organic_installs": 6.0,
+      "organic_installs_low": -5.76,
+      "organic_installs_high": 17.76,
+      "organic_installs_confidence": "low",
+      "tracked_first_purchases": 2,
+      "organic_first_purchases": 2.0,
+      "organic_first_purchases_low": -3.5437,
+      "organic_first_purchases_high": 7.5437,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 8,
+      "media_impressions": 6000,
+      "advertising_value_usd": 45.0,
+      "logistics": {
+        "venue_fit": "good",
+        "issues": [],
+        "notes": "Quad location was easy to find."
+      },
+      "exhibitor": null,
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 600.0,
+        "actual_usd": 570.0,
+        "variance_usd": -30.0,
+        "variance_rate": -0.05,
+        "line_items_usd": {
+          "staffing_usd": 280.0,
+          "travel_usd": 90.0,
+          "swag_usd": 140.0,
+          "production_usd": 60.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 85.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_red"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 85.0,
+        "contribution_usd": 85.0,
+        "cost_usd": 570.0,
+        "roas": 0.149123,
+        "roi": -0.850877,
+        "roas_at_organic_low": 0.149123,
+        "roas_at_organic_high": 0.149123,
+        "roi_at_organic_low": -0.850877,
+        "roi_at_organic_high": -0.850877,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 170.0,
+        "contribution_usd": 170.0,
+        "cost_usd": 570.0,
+        "roas": 0.298246,
+        "roi": -0.701754,
+        "roas_at_organic_low": 0.149123,
+        "roas_at_organic_high": 0.711592,
+        "roi_at_organic_low": -0.850877,
+        "roi_at_organic_high": -0.288408,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 512.0,
+        "contribution_usd": 512.0,
+        "cost_usd": 570.0,
+        "roas": 0.898246,
+        "roi": -0.101754,
+        "roas_at_organic_low": 0.561404,
+        "roas_at_organic_high": 1.558456,
+        "roi_at_organic_low": -0.438596,
+        "roi_at_organic_high": 0.558456,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": 10.22,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Draw a full quad shift.",
+        "Met Stay inside the event cap.",
+        "NPS cleared 30.",
+        "The venue fit and no on-site issues were logged."
+      ],
+      "what_did_not": [
+        "Missed Capture ten leads."
+      ],
+      "insights": [
+        {
+          "code": "objective_missed",
+          "scope": "event",
+          "event_id": "evt_redcedar_campus",
+          "severity": "watch",
+          "message": "Missed Capture ten leads: actual 8.0 versus target 10.0 (at_least)."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_redcedar_campus",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "nps_healthy",
+          "scope": "event",
+          "event_id": "evt_redcedar_campus",
+          "severity": "info",
+          "message": "NPS 38.89 from 18 of 40 invitations. That clears a 30-point bar."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "objective_missed",
+          "event_id": "evt_redcedar_campus",
+          "action": "Reset or resource the missed goals before copying this plan.",
+          "because": "At least one KPI missed its target."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_redcedar_campus",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "verdict_repeat",
+          "event_id": "evt_redcedar_campus",
+          "action": "Repeat this activation with the same shape.",
+          "because": "The rule score maps to repeat."
+        }
+      ]
+    },
+    {
+      "event_id": "evt_harborlight_meetup",
+      "name": "Harborlight Hall meetup",
+      "event_type": "meetup",
+      "region": "harborlight",
+      "start_date": "2026-03-12",
+      "end_date": "2026-03-12",
+      "verdict": "repeat",
+      "verdict_score": 0.9,
+      "objectives": [
+        {
+          "objective_id": "obj_meetup_attendees",
+          "name": "Fill the room",
+          "metric": "attendees",
+          "direction": "at_least",
+          "target": 20.0,
+          "actual": 18.0,
+          "variance": -2.0,
+          "status": "missed"
+        },
+        {
+          "objective_id": "obj_meetup_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 270.0,
+          "variance": -730.0,
+          "status": "met"
+        }
+      ],
+      "objectives_met": 1,
+      "objectives_scored": 2,
+      "registered": 22,
+      "attendees": 18,
+      "show_rate": 0.818182,
+      "attrition_rate": 0.181818,
+      "attendance_note": "Show rate is attendees divided by pre-registrations.",
+      "engaged": 12,
+      "engagement_rate": 0.666667,
+      "leads": 6,
+      "lead_rate": 0.5,
+      "demographics": [
+        {
+          "segment": "members",
+          "count": 6
+        },
+        {
+          "segment": "neighbors",
+          "count": 12
+        }
+      ],
+      "survey": {
+        "invitations": 18,
+        "responses": 8,
+        "response_rate": 0.444444,
+        "promoters": 5,
+        "passives": 2,
+        "detractors": 1,
+        "nps": 50.0,
+        "satisfaction_mean": 4.4,
+        "would_return_rate": 0.875,
+        "themes": []
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 22.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 18.0,
+          "rate_from_previous": 0.818182,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 12.0,
+          "rate_from_previous": 0.666667,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 6.0,
+          "rate_from_previous": 0.5,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 8.0,
+          "rate_from_previous": 1.333333,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": 0.25,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 8,
+      "organic_installs": 2.0,
+      "organic_installs_low": -7.9941,
+      "organic_installs_high": 11.9941,
+      "organic_installs_confidence": "low",
+      "tracked_first_purchases": 2,
+      "organic_first_purchases": 2.0,
+      "organic_first_purchases_low": -2.801,
+      "organic_first_purchases_high": 6.801,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 0,
+      "media_impressions": 0,
+      "advertising_value_usd": 0.0,
+      "logistics": {
+        "venue_fit": "adequate",
+        "issues": [],
+        "notes": "Borrowed room fit the group."
+      },
+      "exhibitor": null,
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 250.0,
+        "actual_usd": 270.0,
+        "variance_usd": 20.0,
+        "variance_rate": 0.08,
+        "line_items_usd": {
+          "booth_fee_usd": 80.0,
+          "staffing_usd": 120.0,
+          "swag_usd": 50.0,
+          "production_usd": 20.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 85.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_black"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 85.0,
+        "contribution_usd": 85.0,
+        "cost_usd": 270.0,
+        "roas": 0.314815,
+        "roi": -0.685185,
+        "roas_at_organic_low": 0.314815,
+        "roas_at_organic_high": 0.314815,
+        "roi_at_organic_low": -0.685185,
+        "roi_at_organic_high": -0.685185,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 170.0,
+        "contribution_usd": 170.0,
+        "cost_usd": 270.0,
+        "roas": 0.62963,
+        "roi": -0.37037,
+        "roas_at_organic_low": 0.314815,
+        "roas_at_organic_high": 1.385343,
+        "roi_at_organic_low": -0.685185,
+        "roi_at_organic_high": 0.385343,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": 0.0,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 320.0,
+        "contribution_usd": 320.0,
+        "cost_usd": 270.0,
+        "roas": 1.185185,
+        "roi": 0.185185,
+        "roas_at_organic_low": 0.948148,
+        "roas_at_organic_high": 2.369671,
+        "roi_at_organic_low": -0.051852,
+        "roi_at_organic_high": 1.369671,
+        "payback_days": 20.0,
+        "pays_back_within_horizon": true,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": 0.0,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Stay inside the event cap.",
+        "At least half of attendees were engaged.",
+        "NPS cleared 30."
+      ],
+      "what_did_not": [
+        "Missed Fill the room."
+      ],
+      "insights": [
+        {
+          "code": "objective_missed",
+          "scope": "event",
+          "event_id": "evt_harborlight_meetup",
+          "severity": "watch",
+          "message": "Missed Fill the room: actual 18.0 versus target 20.0 (at_least)."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_harborlight_meetup",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "nps_strong",
+          "scope": "event",
+          "event_id": "evt_harborlight_meetup",
+          "severity": "info",
+          "message": "NPS 50.00 from 8 of 18 invitations. That is a strong score."
+        },
+        {
+          "code": "strong_engagement",
+          "scope": "event",
+          "event_id": "evt_harborlight_meetup",
+          "severity": "info",
+          "message": "At least half of attendees engaged."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "objective_missed",
+          "event_id": "evt_harborlight_meetup",
+          "action": "Reset or resource the missed goals before copying this plan.",
+          "because": "At least one KPI missed its target."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_harborlight_meetup",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "verdict_repeat",
+          "event_id": "evt_harborlight_meetup",
+          "action": "Repeat this activation with the same shape.",
+          "because": "The rule score maps to repeat."
+        }
+      ]
+    },
+    {
+      "event_id": "evt_harborlight_street",
+      "name": "Harborlight waterfront street team",
+      "event_type": "street_team",
+      "region": "harborlight",
+      "start_date": "2026-03-21",
+      "end_date": "2026-03-22",
+      "verdict": "repeat",
+      "verdict_score": 0.875,
+      "objectives": [
+        {
+          "objective_id": "obj_street_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 570.0,
+          "variance": -430.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_street_engagement",
+          "name": "Engage most people who stop",
+          "metric": "engagement_rate",
+          "direction": "at_least",
+          "target": 0.7,
+          "actual": 0.8,
+          "variance": 0.1,
+          "status": "met"
+        }
+      ],
+      "objectives_met": 2,
+      "objectives_scored": 2,
+      "registered": 0,
+      "attendees": 60,
+      "show_rate": null,
+      "attrition_rate": null,
+      "attendance_note": "No pre-registration. Attendance is walk-up, so attrition is not defined.",
+      "engaged": 48,
+      "engagement_rate": 0.8,
+      "leads": 14,
+      "lead_rate": 0.291667,
+      "demographics": [
+        {
+          "segment": "passersby",
+          "count": 60
+        }
+      ],
+      "survey": {
+        "invitations": 30,
+        "responses": 5,
+        "response_rate": 0.166667,
+        "promoters": 2,
+        "passives": 1,
+        "detractors": 2,
+        "nps": 0.0,
+        "satisfaction_mean": 3.6,
+        "would_return_rate": 0.4,
+        "themes": []
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 0.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 60.0,
+          "rate_from_previous": null,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 48.0,
+          "rate_from_previous": 0.8,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 14.0,
+          "rate_from_previous": 0.291667,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 20.0,
+          "rate_from_previous": 1.428571,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 10.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 3.0,
+          "rate_from_previous": 0.15,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 3.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 20,
+      "organic_installs": 10.0,
+      "organic_installs_low": -5.4331,
+      "organic_installs_high": 25.4331,
+      "organic_installs_confidence": "low",
+      "tracked_first_purchases": 3,
+      "organic_first_purchases": 3.0,
+      "organic_first_purchases_low": -3.1981,
+      "organic_first_purchases_high": 9.1981,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 5,
+      "media_impressions": 3500,
+      "advertising_value_usd": 26.25,
+      "logistics": {
+        "venue_fit": "good",
+        "issues": [],
+        "notes": "No site issues logged."
+      },
+      "exhibitor": null,
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 500.0,
+        "actual_usd": 570.0,
+        "variance_usd": 70.0,
+        "variance_rate": 0.14,
+        "line_items_usd": {
+          "staffing_usd": 340.0,
+          "travel_usd": 40.0,
+          "swag_usd": 160.0,
+          "production_usd": 30.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 95.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_black"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 95.0,
+        "contribution_usd": 95.0,
+        "cost_usd": 570.0,
+        "roas": 0.166667,
+        "roi": -0.833333,
+        "roas_at_organic_low": 0.166667,
+        "roas_at_organic_high": 0.166667,
+        "roi_at_organic_low": -0.833333,
+        "roi_at_organic_high": -0.833333,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 190.0,
+        "contribution_usd": 190.0,
+        "cost_usd": 570.0,
+        "roas": 0.333333,
+        "roi": -0.666667,
+        "roas_at_organic_low": 0.166667,
+        "roas_at_organic_high": 0.677672,
+        "roi_at_organic_low": -0.833333,
+        "roi_at_organic_high": -0.322328,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 960.0,
+        "contribution_usd": 960.0,
+        "cost_usd": 570.0,
+        "roas": 1.684211,
+        "roi": 0.684211,
+        "roas_at_organic_low": 1.122807,
+        "roas_at_organic_high": 2.55063,
+        "roi_at_organic_low": 0.122807,
+        "roi_at_organic_high": 1.55063,
+        "payback_days": 14.81,
+        "pays_back_within_horizon": true,
+        "payback_days_at_organic_low": 26.15,
+        "payback_days_at_organic_high": 5.16,
+        "pays_back_at_organic_low": true,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Stay inside the event cap.",
+        "Met Engage most people who stop.",
+        "At least half of attendees were engaged.",
+        "The venue fit and no on-site issues were logged."
+      ],
+      "what_did_not": [],
+      "insights": [
+        {
+          "code": "nps_modest",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "watch",
+          "message": "NPS 0.00 from 5 of 30 invitations. Positive, but modest."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "over_plan",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "watch",
+          "message": "Actual spend was more than 10% above the planned budget."
+        },
+        {
+          "code": "thin_survey",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "watch",
+          "message": "Survey response rate is under 20%. Treat NPS as directional, not a census."
+        },
+        {
+          "code": "strong_engagement",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "info",
+          "message": "At least half of attendees engaged."
+        },
+        {
+          "code": "walk_up_event",
+          "scope": "event",
+          "event_id": "evt_harborlight_street",
+          "severity": "info",
+          "message": "This activation did not take pre-registration, so attrition is not reported."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_harborlight_street",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "over_plan",
+          "event_id": "evt_harborlight_street",
+          "action": "Name the line that ran over plan and cap it next time.",
+          "because": "Spend was more than 10% over the approved budget."
+        },
+        {
+          "code": "thin_survey",
+          "event_id": "evt_harborlight_street",
+          "action": "Ask a three-question survey on site instead of a long follow-up.",
+          "because": "Fewer than 20% of invited people answered."
+        },
+        {
+          "code": "verdict_repeat",
+          "event_id": "evt_harborlight_street",
+          "action": "Repeat this activation with the same shape.",
+          "because": "The rule score maps to repeat."
+        }
+      ]
+    },
+    {
+      "event_id": "evt_northline_booth",
+      "name": "Northline community fair booth",
+      "event_type": "booth",
+      "region": "northline",
+      "start_date": "2026-04-08",
+      "end_date": "2026-04-10",
+      "verdict": "repeat",
+      "verdict_score": 0.833333,
+      "objectives": [
+        {
+          "objective_id": "obj_north_attendees",
+          "name": "Staff a busy booth",
+          "metric": "attendees",
+          "direction": "at_least",
+          "target": 70.0,
+          "actual": 80.0,
+          "variance": 10.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_north_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 890.0,
+          "variance": -110.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_north_nps",
+          "name": "Clear a healthy NPS",
+          "metric": "nps",
+          "direction": "at_least",
+          "target": 30.0,
+          "actual": 9.09,
+          "variance": -20.9091,
+          "status": "missed"
+        }
+      ],
+      "objectives_met": 2,
+      "objectives_scored": 3,
+      "registered": 90,
+      "attendees": 80,
+      "show_rate": 0.888889,
+      "attrition_rate": 0.111111,
+      "attendance_note": "Show rate is attendees divided by pre-registrations.",
+      "engaged": 32,
+      "engagement_rate": 0.4,
+      "leads": 14,
+      "lead_rate": 0.4375,
+      "demographics": [
+        {
+          "segment": "families",
+          "count": 50
+        },
+        {
+          "segment": "local_vendors",
+          "count": 10
+        },
+        {
+          "segment": "other",
+          "count": 20
+        }
+      ],
+      "survey": {
+        "invitations": 80,
+        "responses": 22,
+        "response_rate": 0.275,
+        "promoters": 8,
+        "passives": 8,
+        "detractors": 6,
+        "nps": 9.090909,
+        "satisfaction_mean": 3.8,
+        "would_return_rate": 0.545455,
+        "themes": [
+          {
+            "theme": "Wi-Fi dropped at the booth",
+            "sentiment": "negative",
+            "mentions": 4
+          }
+        ]
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 90.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 80.0,
+          "rate_from_previous": 0.888889,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 32.0,
+          "rate_from_previous": 0.4,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 14.0,
+          "rate_from_previous": 0.4375,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 28.0,
+          "rate_from_previous": 2.0,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 18.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 6.0,
+          "rate_from_previous": 0.214286,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 28,
+      "organic_installs": 18.0,
+      "organic_installs_low": -0.5942,
+      "organic_installs_high": 36.5942,
+      "organic_installs_confidence": "low",
+      "tracked_first_purchases": 6,
+      "organic_first_purchases": 2.0,
+      "organic_first_purchases_low": -5.84,
+      "organic_first_purchases_high": 9.84,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 1,
+      "media_impressions": 15000,
+      "advertising_value_usd": 330.0,
+      "logistics": {
+        "venue_fit": "adequate",
+        "issues": [
+          "wifi"
+        ],
+        "notes": "Shared fair Wi-Fi dropped during the afternoon."
+      },
+      "exhibitor": {
+        "foot_traffic": "adequate",
+        "lead_quality": "adequate",
+        "setup": "minor_issues",
+        "notes": "Setup ran long because the tent was short one pole."
+      },
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 900.0,
+        "actual_usd": 890.0,
+        "variance_usd": -10.0,
+        "variance_rate": -0.011111,
+        "line_items_usd": {
+          "booth_fee_usd": 400.0,
+          "staffing_usd": 220.0,
+          "travel_usd": 110.0,
+          "swag_usd": 90.0,
+          "production_usd": 70.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 240.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_black"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 240.0,
+        "contribution_usd": 240.0,
+        "cost_usd": 890.0,
+        "roas": 0.269663,
+        "roi": -0.730337,
+        "roas_at_organic_low": 0.269663,
+        "roas_at_organic_high": 0.269663,
+        "roi_at_organic_low": -0.730337,
+        "roi_at_organic_high": -0.730337,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 320.0,
+        "contribution_usd": 320.0,
+        "cost_usd": 890.0,
+        "roas": 0.359551,
+        "roi": -0.640449,
+        "roas_at_organic_low": 0.269663,
+        "roas_at_organic_high": 0.71191,
+        "roi_at_organic_low": -0.730337,
+        "roi_at_organic_high": -0.28809,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 1472.0,
+        "contribution_usd": 1472.0,
+        "cost_usd": 890.0,
+        "roas": 1.653933,
+        "roi": 0.653933,
+        "roas_at_organic_low": 1.006742,
+        "roas_at_organic_high": 2.322488,
+        "roi_at_organic_low": 0.006742,
+        "roi_at_organic_high": 1.322488,
+        "payback_days": 14.84,
+        "pays_back_within_horizon": true,
+        "payback_days_at_organic_low": 29.73,
+        "payback_days_at_organic_high": 5.37,
+        "pays_back_at_organic_low": true,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Staff a busy booth.",
+        "Met Stay inside the event cap.",
+        "Most pre-registered people attended."
+      ],
+      "what_did_not": [
+        "Missed Clear a healthy NPS.",
+        "On-site issues: wifi."
+      ],
+      "insights": [
+        {
+          "code": "logistics_issues",
+          "scope": "event",
+          "event_id": "evt_northline_booth",
+          "severity": "watch",
+          "message": "Logged on-site issues: wifi."
+        },
+        {
+          "code": "nps_modest",
+          "scope": "event",
+          "event_id": "evt_northline_booth",
+          "severity": "watch",
+          "message": "NPS 9.09 from 22 of 80 invitations. Positive, but modest."
+        },
+        {
+          "code": "objective_missed",
+          "scope": "event",
+          "event_id": "evt_northline_booth",
+          "severity": "watch",
+          "message": "Missed Clear a healthy NPS: actual 9.09 versus target 30.0 (at_least)."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_northline_booth",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "strong_show_rate",
+          "scope": "event",
+          "event_id": "evt_northline_booth",
+          "severity": "info",
+          "message": "Show rate was 89%. Keep the confirmation pattern."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "logistics_issues",
+          "event_id": "evt_northline_booth",
+          "action": "Fix the logged on-site issues in the run-of-show.",
+          "because": "The logistics note lists problems from the floor."
+        },
+        {
+          "code": "objective_missed",
+          "event_id": "evt_northline_booth",
+          "action": "Reset or resource the missed goals before copying this plan.",
+          "because": "At least one KPI missed its target."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_northline_booth",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "verdict_repeat",
+          "event_id": "evt_northline_booth",
+          "action": "Repeat this activation with the same shape.",
+          "because": "The rule score maps to repeat."
+        }
+      ]
+    },
+    {
+      "event_id": "evt_lakeshore_ambassadors",
+      "name": "Lakeshore ambassador weekend",
+      "event_type": "ambassador",
+      "region": "lakeshore",
+      "start_date": "2026-04-18",
+      "end_date": "2026-04-19",
+      "verdict": "repeat",
+      "verdict_score": 1.0,
+      "objectives": [
+        {
+          "objective_id": "obj_lake_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 245.0,
+          "variance": -755.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_lake_nps",
+          "name": "Earn a promoter-heavy score",
+          "metric": "nps",
+          "direction": "at_least",
+          "target": 30.0,
+          "actual": 60.0,
+          "variance": 30.0,
+          "status": "met"
+        }
+      ],
+      "objectives_met": 2,
+      "objectives_scored": 2,
+      "registered": 12,
+      "attendees": 24,
+      "show_rate": 2.0,
+      "attrition_rate": 0.0,
+      "attendance_note": "Attendance exceeded pre-registration. Attrition is 0 and the extra people are walk-ups.",
+      "engaged": 18,
+      "engagement_rate": 0.75,
+      "leads": 6,
+      "lead_rate": 0.333333,
+      "demographics": [
+        {
+          "segment": "residents",
+          "count": 24
+        }
+      ],
+      "survey": {
+        "invitations": 20,
+        "responses": 10,
+        "response_rate": 0.5,
+        "promoters": 7,
+        "passives": 2,
+        "detractors": 1,
+        "nps": 60.0,
+        "satisfaction_mean": 4.6,
+        "would_return_rate": 0.8,
+        "themes": []
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 12.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 24.0,
+          "rate_from_previous": 1.0,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 18.0,
+          "rate_from_previous": 0.75,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 6.0,
+          "rate_from_previous": 0.333333,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 9.0,
+          "rate_from_previous": 1.5,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 3.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": 0.222222,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 9,
+      "organic_installs": 3.0,
+      "organic_installs_low": -6.602,
+      "organic_installs_high": 12.602,
+      "organic_installs_confidence": "low",
+      "tracked_first_purchases": 2,
+      "organic_first_purchases": 2.0,
+      "organic_first_purchases_low": -2.801,
+      "organic_first_purchases_high": 6.801,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 1,
+      "media_impressions": 4000,
+      "advertising_value_usd": 48.0,
+      "logistics": {
+        "venue_fit": "good",
+        "issues": [],
+        "notes": "Ambassadors moved between two parks."
+      },
+      "exhibitor": null,
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 250.0,
+        "actual_usd": 245.0,
+        "variance_usd": -5.0,
+        "variance_rate": -0.02,
+        "line_items_usd": {
+          "staffing_usd": 90.0,
+          "travel_usd": 30.0,
+          "swag_usd": 110.0,
+          "other_usd": 15.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 65.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_black"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 65.0,
+        "contribution_usd": 65.0,
+        "cost_usd": 245.0,
+        "roas": 0.265306,
+        "roi": -0.734694,
+        "roas_at_organic_low": 0.265306,
+        "roas_at_organic_high": 0.265306,
+        "roi_at_organic_low": -0.734694,
+        "roi_at_organic_high": -0.734694,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 130.0,
+        "contribution_usd": 130.0,
+        "cost_usd": 245.0,
+        "roas": 0.530612,
+        "roi": -0.469388,
+        "roas_at_organic_low": 0.265306,
+        "roas_at_organic_high": 1.16748,
+        "roi_at_organic_low": -0.734694,
+        "roi_at_organic_high": 0.16748,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": 0.0,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 384.0,
+        "contribution_usd": 384.0,
+        "cost_usd": 245.0,
+        "roas": 1.567347,
+        "roi": 0.567347,
+        "roas_at_organic_low": 1.17551,
+        "roas_at_organic_high": 2.821486,
+        "roi_at_organic_low": 0.17551,
+        "roi_at_organic_high": 1.821486,
+        "payback_days": 13.58,
+        "pays_back_within_horizon": true,
+        "payback_days_at_organic_low": 24.22,
+        "payback_days_at_organic_high": 0.0,
+        "pays_back_at_organic_low": true,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Stay inside the event cap.",
+        "Met Earn a promoter-heavy score.",
+        "Most pre-registered people attended.",
+        "At least half of attendees were engaged.",
+        "NPS cleared 30.",
+        "The venue fit and no on-site issues were logged."
+      ],
+      "what_did_not": [],
+      "insights": [
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_lakeshore_ambassadors",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "nps_strong",
+          "scope": "event",
+          "event_id": "evt_lakeshore_ambassadors",
+          "severity": "info",
+          "message": "NPS 60.00 from 10 of 20 invitations. That is a strong score."
+        },
+        {
+          "code": "strong_engagement",
+          "scope": "event",
+          "event_id": "evt_lakeshore_ambassadors",
+          "severity": "info",
+          "message": "At least half of attendees engaged."
+        },
+        {
+          "code": "walk_ups_exceeded_registration",
+          "scope": "event",
+          "event_id": "evt_lakeshore_ambassadors",
+          "severity": "info",
+          "message": "Attendance beat pre-registration. Count the surplus as walk-up traffic."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_lakeshore_ambassadors",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "verdict_repeat",
+          "event_id": "evt_lakeshore_ambassadors",
+          "action": "Repeat this activation with the same shape.",
+          "because": "The rule score maps to repeat."
+        }
+      ]
+    },
+    {
+      "event_id": "evt_milltown_festival",
+      "name": "Milltown community festival sponsorship",
+      "event_type": "sponsorship",
+      "region": "milltown",
+      "start_date": "2026-05-02",
+      "end_date": "2026-05-03",
+      "verdict": "adjust",
+      "verdict_score": 0.625,
+      "objectives": [
+        {
+          "objective_id": "obj_mill_cost",
+          "name": "Stay inside the event cap",
+          "metric": "cost_usd",
+          "direction": "at_most",
+          "target": 1000.0,
+          "actual": 810.0,
+          "variance": -190.0,
+          "status": "met"
+        },
+        {
+          "objective_id": "obj_mill_leads",
+          "name": "Capture festival leads",
+          "metric": "leads",
+          "direction": "at_least",
+          "target": 12.0,
+          "actual": 8.0,
+          "variance": -4.0,
+          "status": "missed"
+        }
+      ],
+      "objectives_met": 1,
+      "objectives_scored": 2,
+      "registered": 0,
+      "attendees": 100,
+      "show_rate": null,
+      "attrition_rate": null,
+      "attendance_note": "No pre-registration. Attendance is walk-up, so attrition is not defined.",
+      "engaged": 36,
+      "engagement_rate": 0.36,
+      "leads": 8,
+      "lead_rate": 0.222222,
+      "demographics": [
+        {
+          "segment": "fairgoers",
+          "count": 70
+        },
+        {
+          "segment": "volunteers",
+          "count": 10
+        }
+      ],
+      "survey": {
+        "invitations": 40,
+        "responses": 5,
+        "response_rate": 0.125,
+        "promoters": 1,
+        "passives": 1,
+        "detractors": 3,
+        "nps": -40.0,
+        "satisfaction_mean": 2.9,
+        "would_return_rate": 0.2,
+        "themes": [
+          {
+            "theme": "Booth was hard to find",
+            "sentiment": "negative",
+            "mentions": 3
+          }
+        ]
+      },
+      "funnel": [
+        {
+          "name": "pre_registered",
+          "count": 0.0,
+          "rate_from_previous": null,
+          "note": "Pre-registration only. Walk-ups are not in this stage."
+        },
+        {
+          "name": "attended",
+          "count": 100.0,
+          "rate_from_previous": null,
+          "note": "All attendance, including walk-ups."
+        },
+        {
+          "name": "engaged",
+          "count": 36.0,
+          "rate_from_previous": 0.36,
+          "note": "Conversation, demo, or badge scan."
+        },
+        {
+          "name": "leads",
+          "count": 8.0,
+          "rate_from_previous": 0.222222,
+          "note": "Captured leads."
+        },
+        {
+          "name": "tracked_installs",
+          "count": 18.0,
+          "rate_from_previous": 2.25,
+          "note": "Inorganic installs from QR, promo codes, and links."
+        },
+        {
+          "name": "organic_installs",
+          "count": 18.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic installs. Not a subset of leads."
+        },
+        {
+          "name": "tracked_first_purchases",
+          "count": 4.0,
+          "rate_from_previous": 0.222222,
+          "note": "Inorganic first purchases."
+        },
+        {
+          "name": "organic_first_purchases",
+          "count": 2.0,
+          "rate_from_previous": null,
+          "note": "Estimated organic first purchases."
+        }
+      ],
+      "tracked_installs": 18,
+      "organic_installs": 18.0,
+      "organic_installs_low": 2.32,
+      "organic_installs_high": 33.68,
+      "organic_installs_confidence": "medium",
+      "tracked_first_purchases": 4,
+      "organic_first_purchases": 2.0,
+      "organic_first_purchases_low": -4.7896,
+      "organic_first_purchases_high": 8.7896,
+      "organic_first_purchases_confidence": "low",
+      "media_mentions": 2,
+      "media_impressions": 4000,
+      "advertising_value_usd": 60.0,
+      "logistics": {
+        "venue_fit": "poor",
+        "issues": [
+          "wayfinding"
+        ],
+        "notes": "The booth sat off the main path."
+      },
+      "exhibitor": {
+        "foot_traffic": "low",
+        "lead_quality": "low",
+        "setup": "smooth",
+        "notes": "The team was ready and few people found the booth."
+      },
+      "budget": {
+        "currency": "USD",
+        "planned_usd": 750.0,
+        "actual_usd": 810.0,
+        "variance_usd": 60.0,
+        "variance_rate": 0.08,
+        "line_items_usd": {
+          "staffing_usd": 150.0,
+          "travel_usd": 50.0,
+          "swag_usd": 90.0,
+          "sponsorship_usd": 480.0,
+          "production_usd": 40.0
+        },
+        "cap_usd": 1000.0,
+        "over_cap": false,
+        "tracked_revenue_usd": 110.0,
+        "first_order_position": "in_the_red",
+        "organic_inclusive_position": "in_the_black"
+      },
+      "roi_paid_only": {
+        "name": "paid_only",
+        "revenue_usd": 110.0,
+        "contribution_usd": 110.0,
+        "cost_usd": 810.0,
+        "roas": 0.135802,
+        "roi": -0.864198,
+        "roas_at_organic_low": 0.135802,
+        "roas_at_organic_high": 0.135802,
+        "roi_at_organic_low": -0.864198,
+        "roi_at_organic_high": -0.864198,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "tracked first-purchase revenue / cost. Organic lift and later LTV are excluded. Use this when comparing with a channel that only counts tracked conversions."
+      },
+      "roi_blended": {
+        "name": "blended",
+        "revenue_usd": 165.0,
+        "contribution_usd": 165.0,
+        "cost_usd": 810.0,
+        "roas": 0.203704,
+        "roi": -0.796296,
+        "roas_at_organic_low": 0.135802,
+        "roas_at_organic_high": 0.434215,
+        "roi_at_organic_low": -0.864198,
+        "roi_at_organic_high": -0.565785,
+        "payback_days": null,
+        "pays_back_within_horizon": false,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": null,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": false,
+        "formula": "(tracked first-purchase revenue + organic first purchases x observed AOV) / cost. Bands move the organic first-purchase count across its interval."
+      },
+      "roi_organic_inclusive": {
+        "name": "organic_inclusive",
+        "revenue_usd": 1152.0,
+        "contribution_usd": 1152.0,
+        "cost_usd": 810.0,
+        "roas": 1.422222,
+        "roi": 0.422222,
+        "roas_at_organic_low": 0.802765,
+        "roas_at_organic_high": 2.041679,
+        "roi_at_organic_low": -0.197235,
+        "roi_at_organic_high": 1.041679,
+        "payback_days": 19.6,
+        "pays_back_within_horizon": true,
+        "payback_days_at_organic_low": null,
+        "payback_days_at_organic_high": 10.56,
+        "pays_back_at_organic_low": false,
+        "pays_back_at_organic_high": true,
+        "formula": "(tracked installs + organic installs) x observed field LTV per user / cost. Day-0 payback cash is still first-purchase revenue. Bands move organic installs and organic first purchases across their intervals. This gross LTV is the figure to compare with another channel that claims the full value of the users it acquired."
+      },
+      "what_worked": [
+        "Met Stay inside the event cap."
+      ],
+      "what_did_not": [
+        "Missed Capture festival leads.",
+        "NPS was negative.",
+        "On-site issues: wayfinding.",
+        "The booth team rated lead quality low."
+      ],
+      "insights": [
+        {
+          "code": "nps_negative",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "act",
+          "message": "NPS -40.00 from 5 of 40 invitations. Do not repeat the format unchanged."
+        },
+        {
+          "code": "logistics_issues",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "watch",
+          "message": "Logged on-site issues: wayfinding."
+        },
+        {
+          "code": "low_foot_traffic",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "watch",
+          "message": "The booth team rated foot traffic low."
+        },
+        {
+          "code": "objective_missed",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "watch",
+          "message": "Missed Capture festival leads: actual 8.0 versus target 12.0 (at_least)."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "watch",
+          "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+        },
+        {
+          "code": "thin_survey",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "watch",
+          "message": "Survey response rate is under 20%. Treat NPS as directional, not a census."
+        },
+        {
+          "code": "demographics_partial",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "info",
+          "message": "Demographic slices cover 80 of 100 attendees. The rest are uncoded."
+        },
+        {
+          "code": "walk_up_event",
+          "scope": "event",
+          "event_id": "evt_milltown_festival",
+          "severity": "info",
+          "message": "This activation did not take pre-registration, so attrition is not reported."
+        }
+      ],
+      "recommendations": [
+        {
+          "code": "nps_negative",
+          "event_id": "evt_milltown_festival",
+          "action": "Change the format before repeating this activation.",
+          "because": "NPS was below zero."
+        },
+        {
+          "code": "logistics_issues",
+          "event_id": "evt_milltown_festival",
+          "action": "Fix the logged on-site issues in the run-of-show.",
+          "because": "The logistics note lists problems from the floor."
+        },
+        {
+          "code": "low_foot_traffic",
+          "event_id": "evt_milltown_festival",
+          "action": "Move the booth or change the hook if foot traffic stays low.",
+          "because": "The exhibitor rated foot traffic low."
+        },
+        {
+          "code": "objective_missed",
+          "event_id": "evt_milltown_festival",
+          "action": "Reset or resource the missed goals before copying this plan.",
+          "because": "At least one KPI missed its target."
+        },
+        {
+          "code": "organic_purchases_uncertain",
+          "event_id": "evt_milltown_festival",
+          "action": "Quote the organic purchase interval, not only the point.",
+          "because": "The organic first-purchase estimate is low confidence."
+        },
+        {
+          "code": "thin_survey",
+          "event_id": "evt_milltown_festival",
+          "action": "Ask a three-question survey on site instead of a long follow-up.",
+          "because": "Fewer than 20% of invited people answered."
+        },
+        {
+          "code": "verdict_adjust",
+          "event_id": "evt_milltown_festival",
+          "action": "Repeat only after the flagged changes.",
+          "because": "The rule score maps to adjust."
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "code": "series_first_order_red",
+      "scope": "series",
+      "event_id": null,
+      "severity": "watch",
+      "message": "Tracked first-purchase revenue is below cost. That is the paid-only reading, not the organic-inclusive one."
+    },
+    {
+      "code": "series_nps",
+      "scope": "series",
+      "event_id": null,
+      "severity": "watch",
+      "message": "Pooled NPS is 25.00 from 68 responses (30% of invitations)."
+    },
+    {
+      "code": "ave_excluded",
+      "scope": "series",
+      "event_id": null,
+      "severity": "info",
+      "message": "Advertising value is reported as an estimate and is excluded from ROI."
+    },
+    {
+      "code": "series_inclusive_pays",
+      "scope": "series",
+      "event_id": null,
+      "severity": "info",
+      "message": "Organic-inclusive ROAS is at least 1. That estimate includes organic lift and field LTV, and it is not cash in on day 0."
+    },
+    {
+      "code": "objective_missed",
+      "scope": "event",
+      "event_id": "evt_harborlight_meetup",
+      "severity": "watch",
+      "message": "Missed Fill the room: actual 18.0 versus target 20.0 (at_least)."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_harborlight_meetup",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "nps_strong",
+      "scope": "event",
+      "event_id": "evt_harborlight_meetup",
+      "severity": "info",
+      "message": "NPS 50.00 from 8 of 18 invitations. That is a strong score."
+    },
+    {
+      "code": "strong_engagement",
+      "scope": "event",
+      "event_id": "evt_harborlight_meetup",
+      "severity": "info",
+      "message": "At least half of attendees engaged."
+    },
+    {
+      "code": "nps_modest",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "watch",
+      "message": "NPS 0.00 from 5 of 30 invitations. Positive, but modest."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "over_plan",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "watch",
+      "message": "Actual spend was more than 10% above the planned budget."
+    },
+    {
+      "code": "thin_survey",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "watch",
+      "message": "Survey response rate is under 20%. Treat NPS as directional, not a census."
+    },
+    {
+      "code": "strong_engagement",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "info",
+      "message": "At least half of attendees engaged."
+    },
+    {
+      "code": "walk_up_event",
+      "scope": "event",
+      "event_id": "evt_harborlight_street",
+      "severity": "info",
+      "message": "This activation did not take pre-registration, so attrition is not reported."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_lakeshore_ambassadors",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "nps_strong",
+      "scope": "event",
+      "event_id": "evt_lakeshore_ambassadors",
+      "severity": "info",
+      "message": "NPS 60.00 from 10 of 20 invitations. That is a strong score."
+    },
+    {
+      "code": "strong_engagement",
+      "scope": "event",
+      "event_id": "evt_lakeshore_ambassadors",
+      "severity": "info",
+      "message": "At least half of attendees engaged."
+    },
+    {
+      "code": "walk_ups_exceeded_registration",
+      "scope": "event",
+      "event_id": "evt_lakeshore_ambassadors",
+      "severity": "info",
+      "message": "Attendance beat pre-registration. Count the surplus as walk-up traffic."
+    },
+    {
+      "code": "nps_negative",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "act",
+      "message": "NPS -40.00 from 5 of 40 invitations. Do not repeat the format unchanged."
+    },
+    {
+      "code": "logistics_issues",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "watch",
+      "message": "Logged on-site issues: wayfinding."
+    },
+    {
+      "code": "low_foot_traffic",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "watch",
+      "message": "The booth team rated foot traffic low."
+    },
+    {
+      "code": "objective_missed",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "watch",
+      "message": "Missed Capture festival leads: actual 8.0 versus target 12.0 (at_least)."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "thin_survey",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "watch",
+      "message": "Survey response rate is under 20%. Treat NPS as directional, not a census."
+    },
+    {
+      "code": "demographics_partial",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "info",
+      "message": "Demographic slices cover 80 of 100 attendees. The rest are uncoded."
+    },
+    {
+      "code": "walk_up_event",
+      "scope": "event",
+      "event_id": "evt_milltown_festival",
+      "severity": "info",
+      "message": "This activation did not take pre-registration, so attrition is not reported."
+    },
+    {
+      "code": "logistics_issues",
+      "scope": "event",
+      "event_id": "evt_northline_booth",
+      "severity": "watch",
+      "message": "Logged on-site issues: wifi."
+    },
+    {
+      "code": "nps_modest",
+      "scope": "event",
+      "event_id": "evt_northline_booth",
+      "severity": "watch",
+      "message": "NPS 9.09 from 22 of 80 invitations. Positive, but modest."
+    },
+    {
+      "code": "objective_missed",
+      "scope": "event",
+      "event_id": "evt_northline_booth",
+      "severity": "watch",
+      "message": "Missed Clear a healthy NPS: actual 9.09 versus target 30.0 (at_least)."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_northline_booth",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "strong_show_rate",
+      "scope": "event",
+      "event_id": "evt_northline_booth",
+      "severity": "info",
+      "message": "Show rate was 89%. Keep the confirmation pattern."
+    },
+    {
+      "code": "objective_missed",
+      "scope": "event",
+      "event_id": "evt_redcedar_campus",
+      "severity": "watch",
+      "message": "Missed Capture ten leads: actual 8.0 versus target 10.0 (at_least)."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "scope": "event",
+      "event_id": "evt_redcedar_campus",
+      "severity": "watch",
+      "message": "The organic first-purchase interval includes zero or is too wide to treat the point estimate as proven."
+    },
+    {
+      "code": "nps_healthy",
+      "scope": "event",
+      "event_id": "evt_redcedar_campus",
+      "severity": "info",
+      "message": "NPS 38.89 from 18 of 40 invitations. That clears a 30-point bar."
+    }
+  ],
+  "recommendations": [
+    {
+      "code": "series_verdict_repeat",
+      "event_id": null,
+      "action": "Keep this series shape for the next cycle.",
+      "because": "The series rule score maps to repeat."
+    },
+    {
+      "code": "objective_missed",
+      "event_id": "evt_harborlight_meetup",
+      "action": "Reset or resource the missed goals before copying this plan.",
+      "because": "At least one KPI missed its target."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_harborlight_meetup",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "verdict_repeat",
+      "event_id": "evt_harborlight_meetup",
+      "action": "Repeat this activation with the same shape.",
+      "because": "The rule score maps to repeat."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_harborlight_street",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "over_plan",
+      "event_id": "evt_harborlight_street",
+      "action": "Name the line that ran over plan and cap it next time.",
+      "because": "Spend was more than 10% over the approved budget."
+    },
+    {
+      "code": "thin_survey",
+      "event_id": "evt_harborlight_street",
+      "action": "Ask a three-question survey on site instead of a long follow-up.",
+      "because": "Fewer than 20% of invited people answered."
+    },
+    {
+      "code": "verdict_repeat",
+      "event_id": "evt_harborlight_street",
+      "action": "Repeat this activation with the same shape.",
+      "because": "The rule score maps to repeat."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_lakeshore_ambassadors",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "verdict_repeat",
+      "event_id": "evt_lakeshore_ambassadors",
+      "action": "Repeat this activation with the same shape.",
+      "because": "The rule score maps to repeat."
+    },
+    {
+      "code": "logistics_issues",
+      "event_id": "evt_milltown_festival",
+      "action": "Fix the logged on-site issues in the run-of-show.",
+      "because": "The logistics note lists problems from the floor."
+    },
+    {
+      "code": "low_foot_traffic",
+      "event_id": "evt_milltown_festival",
+      "action": "Move the booth or change the hook if foot traffic stays low.",
+      "because": "The exhibitor rated foot traffic low."
+    },
+    {
+      "code": "nps_negative",
+      "event_id": "evt_milltown_festival",
+      "action": "Change the format before repeating this activation.",
+      "because": "NPS was below zero."
+    },
+    {
+      "code": "objective_missed",
+      "event_id": "evt_milltown_festival",
+      "action": "Reset or resource the missed goals before copying this plan.",
+      "because": "At least one KPI missed its target."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_milltown_festival",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "thin_survey",
+      "event_id": "evt_milltown_festival",
+      "action": "Ask a three-question survey on site instead of a long follow-up.",
+      "because": "Fewer than 20% of invited people answered."
+    },
+    {
+      "code": "verdict_adjust",
+      "event_id": "evt_milltown_festival",
+      "action": "Repeat only after the flagged changes.",
+      "because": "The rule score maps to adjust."
+    },
+    {
+      "code": "logistics_issues",
+      "event_id": "evt_northline_booth",
+      "action": "Fix the logged on-site issues in the run-of-show.",
+      "because": "The logistics note lists problems from the floor."
+    },
+    {
+      "code": "objective_missed",
+      "event_id": "evt_northline_booth",
+      "action": "Reset or resource the missed goals before copying this plan.",
+      "because": "At least one KPI missed its target."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_northline_booth",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "verdict_repeat",
+      "event_id": "evt_northline_booth",
+      "action": "Repeat this activation with the same shape.",
+      "because": "The rule score maps to repeat."
+    },
+    {
+      "code": "objective_missed",
+      "event_id": "evt_redcedar_campus",
+      "action": "Reset or resource the missed goals before copying this plan.",
+      "because": "At least one KPI missed its target."
+    },
+    {
+      "code": "organic_purchases_uncertain",
+      "event_id": "evt_redcedar_campus",
+      "action": "Quote the organic purchase interval, not only the point.",
+      "because": "The organic first-purchase estimate is low confidence."
+    },
+    {
+      "code": "verdict_repeat",
+      "event_id": "evt_redcedar_campus",
+      "action": "Repeat this activation with the same shape.",
+      "because": "The rule score maps to repeat."
+    }
+  ],
+  "sources": [
+    {
+      "title": "How to Create a Post-Event Report That Proves ROI",
+      "author": "Hope Salvatori",
+      "publisher": "Cvent",
+      "date": "2024-08-15",
+      "url": "https://www.cvent.com/en/blog/events/post-event-report",
+      "used_for": "Section order: event summary, marketing, logistics, attendance and registration (including attrition), sponsor and exhibitor notes, budget, and the ROI question of whether to repeat the event."
+    },
+    {
+      "title": "Post-Event Report Metrics for Attendance, Engagement & ROI",
+      "author": "fielddrive",
+      "publisher": "fielddrive",
+      "date": "2025",
+      "url": "https://www.fielddrive.com/blog/post-event-report-metrics",
+      "used_for": "NPS is promoters minus detractors, reported with the response count. Survey response rate is completions divided by invitations. Financial ROI uses attributable value and is labeled separately from lead volume."
+    },
+    {
+      "title": "How to Write a Post-Event Report: Template + Metrics to Include",
+      "author": "Events.com",
+      "publisher": "Events.com",
+      "date": "2025",
+      "url": "https://events.com/blog/post-event-report/",
+      "used_for": "Budget versus actual by cost category, and ROI as (value - cost) / cost."
+    }
+  ],
+  "rule_notes": [
+    "Show rate is attendees divided by pre-registrations. Attrition is 1 minus that rate, matching Cvent's no-show reading. It is omitted when nobody pre-registered.",
+    "If attendees exceed pre-registrations, attrition is 0 and the extra people are walk-ups.",
+    "Series show rate uses only events that took pre-registrations. Walk-up events are counted in attendance, not in that rate.",
+    "NPS is (promoters - detractors) / responses, on a -100 to 100 scale. Promoters are scores 9-10, passives 7-8, detractors 0-6. The response count is always shown.",
+    "A survey response rate under 20% marks NPS as directional.",
+    "An objective with direction at_least is met when actual >= target. at_most is met when actual <= target.",
+    "Budget variance is actual cost minus the planned budget. The per-event cap is a separate check.",
+    "First-order position compares tracked first-purchase revenue with cost. Organic-inclusive position uses the channel's organic-inclusive view and is an estimate.",
+    "Verdict score weights objectives met, show rate, NPS, staying inside the cap, and whether organic-inclusive ROAS is at least 1. Repeat at 0.75 or above, adjust from 0.45, otherwise stop.",
+    "Recommendations are templates tied to those rules. They do not call a model."
+  ]
+}

@@ -1,6 +1,6 @@
 # Field marketing channel report
 
-Currency: USD. Dataset: synthetic_example. Fingerprint: `b2e93607e5549516`. Schema: 1. Package: 0.1.0.
+Currency: USD. Dataset: synthetic_example. Fingerprint: `afc424ca5d343023`. Schema: 1. Package: 0.1.0.
 
 Fictional small-budget field series. Every event costs under $1,000. Names, regions, and figures are synthetic. Currency is USD.
 

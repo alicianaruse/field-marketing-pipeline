@@ -1,0 +1,4 @@
+theme_id,event_id,theme,sentiment,mentions
+theme_redcedar_staff,evt_redcedar_campus,Staff were easy to talk to,positive,6
+theme_north_wifi,evt_northline_booth,Wi-Fi dropped at the booth,negative,4
+theme_mill_find,evt_milltown_festival,Booth was hard to find,negative,3

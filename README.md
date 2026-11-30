@@ -240,7 +240,7 @@ ROAS bands rerun each view at the low and high ends of the organic interval, cla
 
 ## Calling it from an agent
 
-The five tools are `compute_channel_metrics`, `estimate_organic_lift`, `retention_effect`, `advertising_value`, and `channel_roi`. [docs/AGENT.md](docs/AGENT.md) is the system-prompt snippet: which tool to call, how to read an interval, and which numbers must not be added together.
+The tools are `compute_channel_metrics`, `estimate_organic_lift`, `retention_effect`, `advertising_value`, `channel_roi`, and `post_event_report`. [docs/AGENT.md](docs/AGENT.md) is the system-prompt snippet: which tool to call, how to read an interval, and which numbers must not be added together.
 
 OpenAI-style function specs are generated from the MCP server, so the two stay aligned:
 
@@ -292,7 +292,23 @@ The full Markdown report is [examples/sample_series/report.md](examples/sample_s
 >
 > Paid-only ROAS is 0.202683. Blended ROAS is 0.341360. Organic-inclusive ROAS is 1.430700, with payback at 18.14 days.
 
-The JSON echoes the method, the halo, the CPM table, the variance model, and the limitations next to the numbers. `input_fingerprint` for this series is `b2e93607e5549516`.
+The JSON echoes the method, the halo, the CPM table, the variance model, and the limitations next to the numbers. `input_fingerprint` for this series is `afc424ca5d343023`.
+
+## Post-event report
+
+`field-marketing post-event` writes the stakeholder report for the series, and for each event. It follows the outline in Hope Salvatori's Cvent article, [How to Create a Post-Event Report That Proves ROI](https://www.cvent.com/en/blog/events/post-event-report) (15 Aug 2024): an executive summary with goals and a repeat decision, marketing and media, logistics, attendance and registration (including attrition), exhibitor notes, a budget breakdown, and ROI. Survey NPS and the response count follow the reporting practice in [fielddrive's metrics guide](https://www.fielddrive.com/blog/post-event-report-metrics). Budget versus plan, by cost line, follows the [Events.com template](https://events.com/blog/post-event-report/). The rule list is in [docs/POST_EVENT.md](docs/POST_EVENT.md).
+
+```bash
+field-marketing post-event --input examples/sample_series --format markdown
+field-marketing post-event --input examples/sample_series --format html --out /tmp/post_event.html
+field-marketing post-event --input examples/sample_series --format all --out /tmp/post-event
+```
+
+Optional inputs, one file each, sit next to the channel files: `objectives.csv`, `surveys.csv`, `survey_themes.csv`, `logistics.csv`, `demographics.csv`, `exhibitors.csv`, and `plans.csv`. Leave a file out and that section stays empty. NPS is computed from promoter, passive, and detractor counts. Those three counts must add up to the number of responses.
+
+On the fictional series the post-event verdict is **repeat** (rule score 0.84). Pre-registered show rate is **86%** (attrition 14%). Walk-up attendance is 172. Pooled NPS is **25.00** from 68 responses. **10 of 14** goals were met. No event exceeds the $1,000 cap. Planned spend was $3,250 and actual spend was $3,355. Tracked first-purchase cash is in the red. Organic-inclusive ROAS is 1.4307, with payback at 18.14 days. Milltown is the event to change: its NPS is **−40** from 5 responses, and its verdict is **adjust**.
+
+The full write-up is [examples/sample_series/post_event.md](examples/sample_series/post_event.md). Recommendations are templates tied to the rules. They do not call a model.
 
 Two warnings fire on the sample, on purpose:
 
@@ -331,6 +347,12 @@ pytest
 GitHub Actions runs that same lint and `pytest` on Python 3.11 and 3.12.
 
 The tests check the sample headlines against the formulas above, including the hand identity "organic = event count − baseline count − tracked" where exposure matches. They also check that a missing baseline stays unknown, that halo scales gross lift before tracking is removed, and that advertising value stays out of payback even when it is added to ROAS.
+
+## Sources
+
+- Hope Salvatori, "How to Create a Post-Event Report That Proves ROI." Cvent, 15 Aug 2024. <https://www.cvent.com/en/blog/events/post-event-report>
+- fielddrive, "Post-Event Report Metrics for Attendance, Engagement & ROI." <https://www.fielddrive.com/blog/post-event-report-metrics>
+- Events.com, "How to Write a Post-Event Report: Template + Metrics to Include." <https://events.com/blog/post-event-report/>
 
 ## License
 

@@ -10,6 +10,7 @@ from field_marketing.advertising import advertising_value as compute_advertising
 from field_marketing.ingest import IngestError, load_bundle
 from field_marketing.organic import estimate_organic_lift as compute_organic
 from field_marketing.pipeline import run_pipeline
+from field_marketing.post_event import PostEventReport, run_post_event_report
 from field_marketing.results import (
     AdvertisingResult,
     ChannelReport,
@@ -38,7 +39,9 @@ INSTRUCTIONS = (
     "Advertising value is an impressions-times-CPM estimate and is not cash. "
     "It is left out of ROI unless include_ave_in_roi is true. "
     "Read assumptions and warnings before quoting a number. "
-    "Do not add fully loaded organic CPI to fully loaded inorganic CPI."
+    "Do not add fully loaded organic CPI to fully loaded inorganic CPI. "
+    "Call post_event_report for the stakeholder write-up: goals, attendance, NPS, "
+    "funnel, budget versus the cap, ROI, and rule-based recommendations."
 )
 
 _COMPUTE = (
@@ -68,6 +71,16 @@ _ADVERTISING = (
     "Estimate advertising value equivalency as impressions / 1000 times the CPM benchmark for the source type. "
     "Missing impressions use impressions_per_mention times mention count and are flagged. "
     "This is an estimate, not cash, and it is not ROI."
+)
+_POST = (
+    "Build a post-event report for the whole series, or for one event when event_id is set. "
+    "The series summary is always included. "
+    "Sections follow a standard post-event outline: executive summary, goals versus actuals, "
+    "registration and attendance, engagement, survey NPS, the lead funnel with organic and "
+    "inorganic installs and first purchases, media reach, budget versus plan and the per-event cap, "
+    "ROI, what worked, and rule-based recommendations. "
+    "Money is USD. Organic figures and advertising value are estimates. "
+    "Recommendations are deterministic templates, not a free-form narrative."
 )
 _ROI = (
     "Compute paid-only, blended, and organic-inclusive ROI, ROAS, and payback from counts you already have. "
@@ -106,7 +119,7 @@ class RoiToolResult(BaseModel):
 
 
 def build_server() -> MCPServer:
-    """Build a server with the five channel tools registered."""
+    """Build a server with the channel tools registered."""
     server = MCPServer(
         name="field-marketing-pipeline",
         title="Field marketing pipeline",
@@ -171,6 +184,17 @@ def build_server() -> MCPServer:
 
         return _guard(run)
 
+    @server.tool(name="post_event_report", description=_POST)
+    def post_event_report(
+        bundle: ChannelBundle | None = None,
+        input_path: str | None = None,
+        event_id: str | None = None,
+    ) -> PostEventReport:
+        def run() -> PostEventReport:
+            return run_post_event_report(_load_bundle(bundle, input_path), event_id)
+
+        return _guard(run)
+
     return server
 
 
@@ -196,15 +220,20 @@ def serve() -> None:
     build_server().run(transport="stdio")
 
 
-def _compute(bundle: ChannelBundle | None, input_path: str | None) -> ChannelReport:
+def _load_bundle(bundle: ChannelBundle | None, input_path: str | None) -> ChannelBundle:
     if bundle is not None and input_path:
         raise ValueError("Provide bundle or input_path, not both.")
     if bundle is None and not input_path:
         raise ValueError("Provide bundle or input_path.")
-    loaded = load_bundle(input_path) if input_path else bundle
-    if loaded is None:
+    if input_path:
+        return load_bundle(input_path)
+    if bundle is None:
         raise ValueError("Provide bundle or input_path.")
-    return run_pipeline(loaded)
+    return bundle
+
+
+def _compute(bundle: ChannelBundle | None, input_path: str | None) -> ChannelReport:
+    return run_pipeline(_load_bundle(bundle, input_path))
 
 
 def _guard(fn):

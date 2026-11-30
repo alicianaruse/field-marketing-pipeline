@@ -10,6 +10,12 @@ from pydantic import ValidationError
 from field_marketing.ingest import IngestError, load_bundle
 from field_marketing.mcp_server import openai_tool_specs, serve
 from field_marketing.pipeline import run_pipeline
+from field_marketing.post_event import run_post_event_report
+from field_marketing.post_event_render import (
+    render_post_event_html,
+    render_post_event_json,
+    render_post_event_markdown,
+)
 from field_marketing.render import render_json, render_markdown
 from field_marketing.schemas import ChannelBundle
 
@@ -38,7 +44,32 @@ def main(argv: list[str] | None = None) -> int:
         help="Add the advertising-value estimate to ROI revenue. Payback still ignores it.",
     )
 
-    tools = sub.add_parser("tools", help="Print OpenAI-style function specs for the five tools.")
+    post = sub.add_parser(
+        "post-event",
+        help="Write a post-event report for the series or one event.",
+    )
+    post.add_argument(
+        "--input", required=True, help="Directory of CSV/JSON files, or a JSON bundle."
+    )
+    post.add_argument(
+        "--format",
+        choices=("json", "markdown", "html", "all"),
+        default="markdown",
+    )
+    post.add_argument(
+        "--event-id", help="Limit the event sections to one event. The series summary stays."
+    )
+    post.add_argument("--out", help="File for one format. Directory when format is all.")
+    post.add_argument("--halo", type=float, help="Override config.halo_multiplier.")
+    post.add_argument("--margin", type=float, help="Override config.contribution_margin.")
+    post.add_argument("--z", type=float, help="Override config.confidence_z.")
+    post.add_argument(
+        "--include-ave",
+        action="store_true",
+        help="Add the advertising-value estimate to ROI revenue. Payback still ignores it.",
+    )
+
+    tools = sub.add_parser("tools", help="Print OpenAI-style function specs.")
     tools.add_argument("--out", help="Write the spec JSON to this file instead of stdout.")
 
     sub.add_parser("mcp", help="Serve the tools over MCP stdio.")
@@ -47,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "run":
             return _run(args)
+        if args.command == "post-event":
+            return _post_event(args)
         if args.command == "tools":
             return _tools(args)
         serve()
@@ -75,6 +108,37 @@ def _run(args: argparse.Namespace) -> int:
         sys.stdout.write(f"wrote {destination / 'report.json'} and {destination / 'report.md'}\n")
         return 0
     text = json_text if args.format == "json" else markdown_text
+    if args.out:
+        destination = Path(args.out)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(text, encoding="utf-8")
+        return 0
+    sys.stdout.write(text)
+    return 0
+
+
+def _post_event(args: argparse.Namespace) -> int:
+    bundle = _apply_overrides(load_bundle(args.input), args)
+    report = run_post_event_report(bundle, event_id=args.event_id)
+    rendered = {
+        "json": render_post_event_json(report),
+        "markdown": render_post_event_markdown(report),
+        "html": render_post_event_html(report),
+    }
+    if args.format == "all":
+        if not args.out:
+            raise ValueError("--out directory is required when --format all")
+        destination = Path(args.out)
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "post_event.json").write_text(rendered["json"], encoding="utf-8")
+        (destination / "post_event.md").write_text(rendered["markdown"], encoding="utf-8")
+        (destination / "post_event.html").write_text(rendered["html"], encoding="utf-8")
+        sys.stdout.write(
+            f"wrote {destination / 'post_event.json'}, {destination / 'post_event.md'}, "
+            f"and {destination / 'post_event.html'}\n"
+        )
+        return 0
+    text = rendered[args.format]
     if args.out:
         destination = Path(args.out)
         destination.parent.mkdir(parents=True, exist_ok=True)
