@@ -81,6 +81,31 @@ def test_negative_cost_is_rejected():
         )
 
 
+def test_default_budget_cap_flags_events_over_1000_usd():
+    report = run_pipeline(bundle_for())
+    assert report.assumptions.event_budget_cap_usd == 1000
+    assert report.events[0].cost_usd == 10000
+    assert report.events[0].over_budget is True
+    assert any(
+        warning.code == "event_over_budget" and warning.event_id == "evt_one"
+        for warning in report.warnings
+    )
+
+
+def test_budget_cap_can_be_removed():
+    report = run_pipeline(bundle_for(config={"event_budget_cap_usd": None}))
+    assert report.assumptions.event_budget_cap_usd is None
+    assert report.events[0].over_budget is False
+    assert all(warning.code != "event_over_budget" for warning in report.warnings)
+
+
+def test_event_under_the_cap_is_not_flagged():
+    report = run_pipeline(bundle_for(cost=640))
+    assert report.events[0].cost_usd == 640
+    assert report.events[0].over_budget is False
+    assert all(warning.code != "event_over_budget" for warning in report.warnings)
+
+
 def test_zero_organic_cpi_is_null_and_warned():
     report = run_pipeline(
         bundle_for(

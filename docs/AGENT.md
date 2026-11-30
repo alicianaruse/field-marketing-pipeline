@@ -81,6 +81,8 @@ Advertising value is an estimate: impressions / 1000 × the configured CPM. Say 
 
 Unknown organic lift is not zero. If `organic` is null, use the paid-only view and say the baseline was missing.
 
+`assumptions.event_budget_cap_usd` defaults to 1000. When it is a number, compare each event's `cost_usd` with it. `events[].over_budget` is true when the event is over the cap, and the warning code is `event_over_budget`. A null cap means the check is off. Say so if you are quoting a program that was supposed to stay inside a budget.
+
 ## Minimal bundle
 
 ```json

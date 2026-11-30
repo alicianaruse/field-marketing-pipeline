@@ -39,6 +39,12 @@ def render_markdown(report: ChannelReport) -> str:
             f"- ARPU per active day: {_money(assumptions.arpu_per_active_day_usd)}",
             f"- LTV horizon: {assumptions.ltv_horizon_days} days",
             "- Advertising value in ROI: " + ("yes" if assumptions.include_ave_in_roi else "no"),
+            "- Per-event budget cap: "
+            + (
+                "none"
+                if assumptions.event_budget_cap_usd is None
+                else _money(assumptions.event_budget_cap_usd)
+            ),
             f"- CPM benchmarks (USD): {_benchmarks(assumptions.cpm_benchmarks_usd)}",
             "",
             assumptions.organic_methodology,
@@ -204,8 +210,8 @@ def render_markdown(report: ChannelReport) -> str:
             "",
             "## Events",
             "",
-            "| Event | Type | Region | Cost | Tracked installs | Organic installs | Blended CPI | Tracked FTP | Organic FTP |",
-            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "| Event | Type | Region | Cost | Budget | Tracked installs | Organic installs | Blended CPI | Tracked FTP | Organic FTP |",
+            "| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
         ]
     )
     for event in report.events:
@@ -217,6 +223,13 @@ def render_markdown(report: ChannelReport) -> str:
                     event.event_type,
                     event.region,
                     _money(event.cost_usd),
+                    (
+                        "over cap"
+                        if event.over_budget
+                        else "no cap"
+                        if event.budget_cap_usd is None
+                        else "within cap"
+                    ),
                     _count(event.tracked_installs),
                     _count(event.organic_installs),
                     _money(event.blended_cpi_usd),

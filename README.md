@@ -43,10 +43,10 @@ The same run from Python:
 from field_marketing import load_bundle, run_pipeline
 
 report = run_pipeline(load_bundle("examples/sample_series"))
-print(report.cpi.blended.unit_cost_usd)  # 25.64
-print(report.roi.organic_inclusive.roas)  # 1.754902
-print(report.advertising_value.total_value_usd)  # 31905.0
-print(report.assumptions.halo_multiplier)  # 1.0
+print(report.cpi.blended.unit_cost_usd)  # 22.37
+print(report.roi.organic_inclusive.roas)  # 1.4307
+print(report.advertising_value.total_value_usd)  # 509.25
+print(report.assumptions.event_budget_cap_usd)  # 1000
 ```
 
 Overrides apply for one run and are echoed back on the report:
@@ -55,7 +55,7 @@ Overrides apply for one run and are echoed back on the report:
 field-marketing run --input examples/sample_series --halo 1.1 --format json
 ```
 
-On the sample series, halo 1.0 produces 665 estimated organic installs. Halo 1.1 produces 844, because the multiplier scales gross incremental lift before tracked installs are subtracted.
+On the sample series, halo 1.0 produces 57 estimated organic installs. Halo 1.1 produces 72, because the multiplier scales gross incremental lift before tracked installs are subtracted.
 
 ## Pipeline
 
@@ -76,14 +76,14 @@ Validation failures exit `2` and write a JSON error to stderr. The same inputs a
 
 | Event | Type | Cost |
 | --- | --- | ---: |
-| Redcedar College quad activation | campus | $3,700 |
-| Harborlight Hall meetup | meetup | $1,800 |
-| Harborlight waterfront street team | street team | $3,800 |
-| Northline Expo booth | booth | $18,000 |
-| Lakeshore ambassador weekend | ambassador | $1,600 |
-| Milltown community festival sponsorship | sponsorship | $17,000 |
+| Redcedar College quad activation | campus | $570 |
+| Harborlight Hall meetup | meetup | $270 |
+| Harborlight waterfront street team | street team | $570 |
+| Northline community fair booth | booth | $890 |
+| Lakeshore ambassador weekend | ambassador | $245 |
+| Milltown community festival sponsorship | sponsorship | $810 |
 
-Total cost is **$45,900.00**. Regions, outlets, and colleges in the files are made up. `config.json` sets `"synthetic": true`.
+Total cost is **$3,355.00**. Every event is under the **$1,000** per-event cap. Regions, outlets, and colleges in the files are made up. Attendance, installs, and press are sized for these small activations: a campus table, a borrowed-room meetup, a two-person street team, a 10-foot fair booth, a swag drop, and a modest community-fair sponsorship. `config.json` sets `"synthetic": true` and `"event_budget_cap_usd": 1000`.
 
 Five events are compared with a control region over the same window. Milltown has no control region, so its organic estimate uses the pre-period in Milltown. That is why the rolled-up method is `mixed`.
 
@@ -105,8 +105,8 @@ CPFTP uses \(F\) in place of \(I\). On the sample:
 
 | | Organic, fully loaded | Inorganic, fully loaded | Blended |
 | --- | ---: | ---: | ---: |
-| CPI | $69.02 | $40.80 | $25.64 |
-| CPFTP | $353.08 | $228.36 | $138.67 |
+| CPI | $58.86 | $36.08 | $22.37 |
+| CPFTP | $258.08 | $176.58 | $104.84 |
 
 Use the blended column when you compare field marketing with another channel's blended cost. Use the inorganic column when the other channel only counts tracked conversions.
 
@@ -126,7 +126,7 @@ $$
 \text{Organic} = \max(0,\ \Delta - \text{Tracked})
 $$
 
-\(h\) is `halo_multiplier`. Exposure is an analyst-supplied denominator, such as thousand person-days. It is not inferred from the dates. When the event and the baseline use the same exposure, \(\Delta / h\) is just the difference in counts. That is why several sample rows can be checked by hand: Redcedar installs are \(260 - 100 - 95 = 65\) organic.
+\(h\) is `halo_multiplier`. Exposure is an analyst-supplied denominator, such as thousand person-days. It is not inferred from the dates. When the event and the baseline use the same exposure, \(\Delta / h\) is the difference in counts. Redcedar installs are \(26 - 10 - 10 = 6\) organic.
 
 The baseline is chosen like this:
 
@@ -154,7 +154,7 @@ Confidence uses the unfloored interval:
 
 `direction` is `positive`, `negative`, `indeterminate`, or `flat`. A medium negative result is a confident shortfall, not a weak win.
 
-On the sample, organic installs are **665**, interval **543.39 to 786.61**, confidence **high**. Organic first purchases are **130**, interval **80.38 to 179.62**, confidence **medium**.
+On the sample, organic installs are **57**, interval **22.94 to 91.06**, confidence **medium**. Organic first purchases are **13**, interval **−1.93 to 27.93**, confidence **low**. That purchase interval includes zero, so the data does not separate organic first purchases from none. Quote the interval with the point.
 
 ### Where this estimate breaks
 
@@ -184,15 +184,17 @@ $$
 \text{Incremental LTV} = (\text{Active days}_f - \text{Active days}_b) \times \text{ARPU}
 $$
 
-That incremental LTV is what the retention gap implies. It is not a fitted survival curve. On the sample, with ARPU **$1.50** per active day, field users have 7.5 expected active days and the baseline has 4.66, so the gap is **$4.26 per field user** ($7,625.40 on the 1,790-person field cohort).
+That incremental LTV is what the retention gap implies. It is not a fitted survival curve. On the sample, with ARPU **$1.50** per active day, field users have 7.5 expected active days and the baseline has 4.66, so the gap is **$4.26 per field user** ($639.00 on the 150-person field cohort).
 
 | Horizon | Field | Baseline | Other channel (paid social) | Difference | Confidence |
 | --- | ---: | ---: | ---: | ---: | --- |
-| D1 | 50% | 40% | 45% | +10 pp | medium |
-| D7 | 40% | 25% | 30% | +15 pp | high |
+| D1 | 50% | 40% | 45% | +10 pp | low |
+| D7 | 40% | 25% | 30% | +15 pp | medium |
 | D30 | 20% | 12% | 15% | +8 pp | medium |
 
-If the cohort file includes `cumulative_revenue_usd`, the report also shows observed LTV per user. On the sample that is **$45** for field users and **$30** for the baseline, a **$15** observed gap. The observed gap includes spend the retention curve does not explain. It is not added on top of the $4.26 model.
+D1 is low confidence because the field cohort is 150 people and the interval includes values near zero. The point difference is still 10 percentage points.
+
+If the cohort file includes `cumulative_revenue_usd`, the report also shows observed LTV per user. On the sample that is **$32** for field users and **$22** for the baseline, a **$10** observed gap. The observed gap includes spend the retention curve does not explain. It is not added on top of the $4.26 model.
 
 ### Advertising value
 
@@ -202,7 +204,7 @@ $$
 
 This is an **estimate** of what the impressions would have cost to buy. It is not cash received, not incremental profit, and not a substitute for customer revenue. Rows that omit impressions use `impressions_per_mention × mention_count` and are flagged. The sample CPMs (social $7.50, press $22, earned media $15, influencer $12) are placeholders in the config, not a measured rate card. Partial CPM maps inherit the defaults for the types you leave out.
 
-The sample's estimated advertising value is **$31,905.00**. One Milltown row had no impressions and was filled in. That estimate is excluded from ROI unless `include_ave_in_roi` is true. Payback never uses it.
+The sample's estimated advertising value is **$509.25**, from campus posts, a short street-team gallery, one neighborhood press item, one local guide, and a calendar mention whose impressions were filled from the config. That estimate is excluded from ROI unless `include_ave_in_roi` is true. Payback never uses it.
 
 ### Return on the channel
 
@@ -214,13 +216,13 @@ $$
 \mathrm{ROI} = \frac{\text{Contribution} - C}{C}
 $$
 
-Average order value is tracked first-purchase revenue divided by tracked first purchases. The sample AOV is **$56.1940**. Organic first purchases are valued at that AOV. If there are no tracked purchases, `default_aov_usd` is used instead and the report says so.
+Average order value is tracked first-purchase revenue divided by tracked first purchases. The sample AOV is **$35.7895**. Organic first purchases are valued at that AOV. If there are no tracked purchases, `default_aov_usd` is used instead and the report says so.
 
 | View | Revenue | What it counts | Sample ROAS | Sample payback |
 | --- | ---: | --- | ---: | --- |
-| `paid_only` | $11,295.00 | Tracked first purchases only | 0.246078 | does not pay back |
-| `blended` | $18,600.22 | Tracked first purchases plus organic first purchases × AOV | 0.405234 | does not pay back |
-| `organic_inclusive` | $80,550.00 | (tracked + organic installs) × observed field LTV of $45 | 1.754902 | 13.22 days |
+| `paid_only` | $680.00 | Tracked first purchases only | 0.202683 | does not pay back |
+| `blended` | $1,145.26 | Tracked first purchases plus organic first purchases × AOV | 0.341360 | does not pay back |
+| `organic_inclusive` | $4,800.00 | (tracked + organic installs) × observed field LTV of $32 | 1.430700 | 18.14 days |
 
 `paid_only` is the comparison for a channel that only counts tracked conversions. `organic_inclusive` is the comparison for a channel that claims the full value of the users it acquired. When observed cohort revenue is missing, the inclusive view falls back to blended first-purchase revenue plus the modeled retention premium, and `ltv_source` says `first_order_plus_modeled_retention_premium`.
 
@@ -232,7 +234,9 @@ $$
 
 when day-0 contribution is below cost and total contribution covers cost by the horizon. Otherwise payback is 0 (already covered on day 0) or null (it does not pay back inside the horizon).
 
-ROAS bands rerun each view at the low and high ends of the organic interval, clamping negative counts at zero. On the sample, organic-inclusive ROAS runs from **1.635672** to **1.874132**. That is a sensitivity band, not a combined confidence interval for ROAS. "Low" means the low organic scenario, which can be a longer payback.
+ROAS bands rerun each view at the low and high ends of the organic interval, clamping negative counts at zero. On the sample, organic-inclusive ROAS runs from **1.105825** to **1.755576**. That is a sensitivity band, not a combined confidence interval for ROAS. "Low" means the low organic scenario, which can be a longer payback.
+
+`event_budget_cap_usd` defaults to **1000**. Any event whose cost components sum to more than the cap is flagged with warning `event_over_budget`, and that event's `over_budget` field is true. Set the cap to `null` to skip the check. The sample series is entirely within the cap, so the warning does not fire there.
 
 ## Calling it from an agent
 
@@ -278,17 +282,17 @@ Before quoting a result, read `assumptions`, `warnings`, and the interval. If `a
 
 The full Markdown report is [examples/sample_series/report.md](examples/sample_series/report.md). The full JSON report is [examples/sample_series/report.json](examples/sample_series/report.json). Headline from that run:
 
-> This synthetic example field-marketing report covers 6 events and $45,900.00 of cost. All money is USD.
+> This synthetic example field-marketing report covers 6 events and $3,355.00 of cost. All money is USD. Every event is within the $1,000.00 per-event budget cap.
 >
-> Tracked installs are 1,125 and estimated organic installs are 665 with unfloored interval 543.3852 to 786.6148 (high, positive). Tracked first purchases are 201 and estimated organic first purchases are 130 with unfloored interval 80.3768 to 179.6232 (medium, positive). Halo multiplier is 1.0.
+> Tracked installs are 93 and estimated organic installs are 57 with unfloored interval 22.9388 to 91.0612 (medium, positive). Tracked first purchases are 19 and estimated organic first purchases are 13 with unfloored interval -1.9269 to 27.9269 (low, indeterminate). Halo multiplier is 1.0.
 >
-> Blended CPI is $25.64. Blended CPFTP is $138.67.
+> Blended CPI is $22.37. Blended CPFTP is $104.84.
 >
-> Advertising value equivalency is $31,905.00. This is an estimate, and it is excluded from ROI.
+> Advertising value equivalency is $509.25. This is an estimate, and it is excluded from ROI.
 >
-> Paid-only ROAS is 0.246078. Blended ROAS is 0.405234. Organic-inclusive ROAS is 1.754902, with payback at 13.22 days.
+> Paid-only ROAS is 0.202683. Blended ROAS is 0.341360. Organic-inclusive ROAS is 1.430700, with payback at 18.14 days.
 
-The JSON echoes the method, the halo, the CPM table, the variance model, and the limitations next to the numbers. `input_fingerprint` for this series is `a858cf4672cd5d66`.
+The JSON echoes the method, the halo, the CPM table, the variance model, and the limitations next to the numbers. `input_fingerprint` for this series is `b2e93607e5549516`.
 
 Two warnings fire on the sample, on purpose:
 

@@ -330,6 +330,13 @@ class PipelineConfig(BaseModel):
     ltv_horizon_days: PosInt = 30
     include_ave_in_roi: bool = False
     organic_method: OrganicMethod = "auto"
+    event_budget_cap_usd: NonNegFloat | None = Field(
+        1000,
+        description=(
+            "Per-event cost cap in USD. Events above the cap are flagged. "
+            "Null disables the check. The default is 1000."
+        ),
+    )
 
     @model_validator(mode="after")
     def normalize(self) -> Self:

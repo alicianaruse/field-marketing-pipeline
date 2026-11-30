@@ -8,14 +8,14 @@
     "end_date": "2026-03-05",
     "costs": {
       "booth_fee_usd": 0,
-      "staffing_usd": 1800,
-      "travel_usd": 600,
-      "swag_usd": 900,
+      "staffing_usd": 280,
+      "travel_usd": 90,
+      "swag_usd": 140,
       "sponsorship_usd": 0,
-      "production_usd": 400,
+      "production_usd": 60,
       "other_usd": 0
     },
-    "notes": "Fictional campus activation."
+    "notes": "Fictional campus tabling day, staffed by two people."
   },
   {
     "event_id": "evt_harborlight_meetup",
@@ -25,15 +25,15 @@
     "start_date": "2026-03-12",
     "end_date": "2026-03-12",
     "costs": {
-      "booth_fee_usd": 500,
-      "staffing_usd": 800,
+      "booth_fee_usd": 80,
+      "staffing_usd": 120,
       "travel_usd": 0,
-      "swag_usd": 350,
+      "swag_usd": 50,
       "sponsorship_usd": 0,
-      "production_usd": 150,
+      "production_usd": 20,
       "other_usd": 0
     },
-    "notes": "Fictional evening meetup."
+    "notes": "Fictional evening meetup in a borrowed room."
   },
   {
     "event_id": "evt_harborlight_street",
@@ -44,32 +44,32 @@
     "end_date": "2026-03-22",
     "costs": {
       "booth_fee_usd": 0,
-      "staffing_usd": 2200,
-      "travel_usd": 300,
-      "swag_usd": 1100,
+      "staffing_usd": 340,
+      "travel_usd": 40,
+      "swag_usd": 160,
       "sponsorship_usd": 0,
-      "production_usd": 200,
+      "production_usd": 30,
       "other_usd": 0
     },
-    "notes": "Fictional walk-up street team. No pre-registration."
+    "notes": "Fictional two-person walk-up street team. No pre-registration."
   },
   {
     "event_id": "evt_northline_booth",
-    "name": "Northline Expo booth",
+    "name": "Northline community fair booth",
     "event_type": "booth",
     "region": "northline",
     "start_date": "2026-04-08",
     "end_date": "2026-04-10",
     "costs": {
-      "booth_fee_usd": 8000,
-      "staffing_usd": 4500,
-      "travel_usd": 2200,
-      "swag_usd": 1800,
+      "booth_fee_usd": 400,
+      "staffing_usd": 220,
+      "travel_usd": 110,
+      "swag_usd": 90,
       "sponsorship_usd": 0,
-      "production_usd": 1500,
+      "production_usd": 70,
       "other_usd": 0
     },
-    "notes": "Fictional expo booth."
+    "notes": "Fictional 10-foot booth at a local fair, not a large expo."
   },
   {
     "event_id": "evt_lakeshore_ambassadors",
@@ -80,14 +80,14 @@
     "end_date": "2026-04-19",
     "costs": {
       "booth_fee_usd": 0,
-      "staffing_usd": 600,
-      "travel_usd": 200,
-      "swag_usd": 700,
+      "staffing_usd": 90,
+      "travel_usd": 30,
+      "swag_usd": 110,
       "sponsorship_usd": 0,
       "production_usd": 0,
-      "other_usd": 100
+      "other_usd": 15
     },
-    "notes": "Fictional ambassador activation."
+    "notes": "Fictional ambassador drop with a small swag kit."
   },
   {
     "event_id": "evt_milltown_festival",
@@ -98,13 +98,13 @@
     "end_date": "2026-05-03",
     "costs": {
       "booth_fee_usd": 0,
-      "staffing_usd": 2000,
-      "travel_usd": 700,
-      "swag_usd": 1500,
-      "sponsorship_usd": 12000,
-      "production_usd": 800,
+      "staffing_usd": 150,
+      "travel_usd": 50,
+      "swag_usd": 90,
+      "sponsorship_usd": 480,
+      "production_usd": 40,
       "other_usd": 0
     },
-    "notes": "Fictional festival sponsorship. Organic baseline is a pre-period, not a control region."
+    "notes": "Fictional small-fair sponsorship. Attendance is booth traffic, not the whole fair. Organic baseline is a pre-period."
   }
 ]

@@ -85,6 +85,7 @@ def run_pipeline(bundle: ChannelBundle) -> ChannelReport:
             *_structure_warnings(bundle),
             *_outcome_warnings(organic_known, organic, tracked_installs, tracked_purchases),
             *_cohort_size_warning(retention.field_cohort_size, tracked_installs, organic),
+            *_budget_warnings(bundle),
         ]
     )
     cpi = _unit_block(
@@ -126,6 +127,7 @@ def run_pipeline(bundle: ChannelBundle) -> ChannelReport:
             arpu_per_active_day_usd=config.arpu_per_active_day_usd,
             ltv_horizon_days=config.ltv_horizon_days,
             include_ave_in_roi=config.include_ave_in_roi,
+            event_budget_cap_usd=config.event_budget_cap_usd,
             active_day_model=ACTIVE_DAY_MODEL,
             advertising_value_note=AVE_NOTE,
             payback_note=PAYBACK_NOTE,
@@ -294,6 +296,8 @@ def _event_rows(
                 blended_cpftp_usd=_blended_unit(
                     cost, tracked["first_purchases"], organic_purchases
                 ),
+                budget_cap_usd=bundle.config.event_budget_cap_usd,
+                over_budget=_exceeds_budget(cost, bundle.config.event_budget_cap_usd),
             )
         )
     return summaries
@@ -316,6 +320,32 @@ def _tracked_by_event(bundle: ChannelBundle) -> dict[str, dict[str, float]]:
         bucket["first_purchases"] += row.first_purchases
         bucket["revenue"] += row.first_purchase_revenue_usd
     return totals
+
+
+def _exceeds_budget(cost: float, cap: float | None) -> bool:
+    return cap is not None and cost > cap
+
+
+def _budget_warnings(bundle: ChannelBundle) -> list[WarningItem]:
+    cap = bundle.config.event_budget_cap_usd
+    if cap is None:
+        return []
+    warnings: list[WarningItem] = []
+    for event in sorted(bundle.events, key=lambda item: item.event_id):
+        total = event.costs.total_usd
+        if not _exceeds_budget(total, cap):
+            continue
+        warnings.append(
+            WarningItem(
+                code="event_over_budget",
+                event_id=event.event_id,
+                message=(
+                    f"{event.name} costs ${total:,.2f}, which is above the "
+                    f"${cap:,.2f} per-event budget cap."
+                ),
+            )
+        )
+    return warnings
 
 
 def _structure_warnings(bundle: ChannelBundle) -> list[WarningItem]:
